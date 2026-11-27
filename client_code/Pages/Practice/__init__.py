@@ -4,7 +4,7 @@ import anvil.server
 from anvil.js import window
 
 from ._anvil_designer import PracticeTemplate
-from ... import router, state
+from ... import lifetime, router, state
 
 LEVELS = ["Beginner", "Intermediate", "Advanced", "Pro"]
 COLS = "ABCDEFGH"
@@ -73,6 +73,11 @@ class Practice(PracticeTemplate):
     # ---------------------------------------------------------------- starting a deck
     def _start(self, mode, arg=""):
         r = anvil.server.call("get_deck", mode, arg)
+        if r.get("locked"):  # lifetime access: that deck is only paid lessons
+            lifetime.gate("The full course")
+            router.replace("practice")
+            self._menu()
+            return
         if not r.get("ok"):
             state.toast(r.get("error") or "That deck isn't available.", "error")
             router.replace("practice")

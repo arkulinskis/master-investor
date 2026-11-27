@@ -1,7 +1,7 @@
 from anvil import *
 
 from ._anvil_designer import ToolsTemplate
-from ... import router, state
+from ... import lifetime, router, state
 
 # calculator key -> (title, lesson that explains it, lesson title)
 CALCS = {
@@ -14,6 +14,9 @@ CALCS = {
     "kelly": ("Kelly bet size", "position-sizing", "Position sizing"),
     "crash": ("Crash rehearsal: hold or sell?", "behaviour", "Your brain on markets"),
 }
+
+
+FREE_CALC = "compound"  # lifetime access: the calculator of the free Foundations track stays free
 
 
 def _make(key):
@@ -57,6 +60,8 @@ class Tools(ToolsTemplate):
         self._open(args[0] if args and args[0] in CALCS else "compound")
 
     def _open(self, key):
+        if key != FREE_CALC and not lifetime.gate("The calculators"):
+            key = FREE_CALC
         self._key = key
         title, lesson, lesson_title = CALCS[key]
         self.calc_title.text = title
@@ -70,4 +75,4 @@ class Tools(ToolsTemplate):
 
     def _tab_click(self, sender, **event_args):
         self._open(sender.tag.key)
-        router.replace("tools", sender.tag.key)
+        router.replace("tools", self._key)

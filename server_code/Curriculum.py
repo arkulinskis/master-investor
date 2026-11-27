@@ -12,6 +12,7 @@ from . import common as C
 from . import Study
 from . import DemoData
 from . import lib_data
+from . import Lifetime
 from . import tr_foundations, tr_statements, tr_valuation, tr_instruments, tr_macro, tr_portfolio, tr_trading, tr_quant, tr_data
 
 # The ladder, in teaching order. icon = a name from UI.ICONS (theme/assets/app-kit.js).
@@ -43,6 +44,18 @@ def index():
                               "track": tr["id"], "track_title": tr["title"], "level": L["level"]}
     _idx.update(tracks=tracks, by_track={t["id"]: t for t in tracks}, lessons=lessons, cards=cards, order=order)
     return _idx
+
+
+def lesson_free(lesson_id):
+    """Lifetime access (2026-11-27): the first track (Foundations) is free; the rest of the course needs lifetime
+    access once the gate is on (Lifetime.py). With the gate off every lesson is free, as before."""
+    ix = index()
+    L = ix["lessons"].get(lesson_id)
+    return bool(L) and bool(ix["tracks"]) and L["track"] == ix["tracks"][0]["id"]
+
+
+def lesson_locked(user, lesson_id):
+    return not lesson_free(lesson_id) and not Lifetime.unlocked(user)
 
 
 def lesson_row(L, done=None):
@@ -126,6 +139,9 @@ def get_lesson(lesson_id):
     if L is None:
         return C.fail("That lesson doesn't exist (it may have moved).")
     me = C.me()
+    if lesson_locked(me, L["id"]):
+        return dict(C.fail(Lifetime.LOCKED_MESSAGE), locked=True, title=L["title"], track=L["track"],
+                    track_title=L["track_title"])
     order = ix["order"]
     i = order.index(L["id"])
     prev_L = ix["lessons"][order[i - 1]] if i > 0 else None

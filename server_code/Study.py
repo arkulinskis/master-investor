@@ -13,6 +13,7 @@ from anvil.tables import app_tables
 import anvil.tables as tables
 
 from . import common as C
+from . import Lifetime
 
 INTERVAL_DAYS = {1: 1, 2: 3, 3: 7, 4: 16, 5: 35}
 MASTERED = 5
@@ -168,6 +169,9 @@ def get_deck(mode, arg=None):
     arg = C.text(arg, 80) if arg else ""
     bx = boxes(me)
     cards = ix["cards"]
+    locked = mode != "placement" and not Lifetime.unlocked(me)
+    if locked:  # lifetime access (gate on, not bought): decks keep to the free lessons; the placement check stays whole
+        cards = {c: v for c, v in cards.items() if _cur().lesson_free(v["lesson"])}
     title, ids = "", []
     rng = random.Random()
     if mode == "due":
@@ -213,6 +217,9 @@ def get_deck(mode, arg=None):
         title = "Placement check"
     else:
         return C.fail("Unknown deck.")
+    ids = [c for c in ids if c in cards]
+    if locked and not ids:
+        return dict(C.fail(Lifetime.LOCKED_MESSAGE), locked=True)
     return C.ok(title=title, mode=mode, arg=arg, cards=[dict(cards[c], box=bx.get(c)) for c in ids],
                 saving=me is not None)
 

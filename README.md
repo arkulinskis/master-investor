@@ -52,6 +52,15 @@ learners (3 fictional learners with progress, removable).
 presses Reveal (49.95 a share, matching the DCF calculator's defaults); the Watch section (pitch video, loads from
 YouTube only on play); the tracks as a ledger; three live cards; FAQ.
 
+## Lifetime access ($34)
+
+A one-time $34 payment unlocks the paid features for good. The gate is **off until the App Secret `stripe_secret_key` is set**: until then everything is free and no prices or locks show. Setup: `APP_MAKER/money/lifetime/STRIPE_SETUP.md`. Sales: Admin -> Lifetime sales. Buyers: Profile -> Lifetime access.
+
+- **Free:** the Foundations track (7 lessons and their cards); the compound growth calculator; the placement check; the public /lessons pages (left open for search engines).
+- **Lifetime:** every other track, lesson and practice deck (server: Curriculum.get_lesson, Study.get_deck); the other seven calculators incl. the crash rehearsal (Pages/Tools._open).
+
+Code: `server_code/Lifetime.py` + `client_code/lifetime.py` (shared, do not edit here), `server_code/lifetime_config.py` (this app's free/paid lists and caps).
+
 ## Setting it up in Anvil (once)
 
 1. Anvil editor: **Create app → Clone from GitHub**, paste `https://github.com/arkulinskis/master-investor`.

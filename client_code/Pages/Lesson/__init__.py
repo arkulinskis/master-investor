@@ -3,7 +3,7 @@ import anvil.server
 from anvil.js import window
 
 from ._anvil_designer import LessonTemplate
-from ... import router, state
+from ... import lifetime, router, state
 
 CALC_NAMES = {"compound": "the compound growth calculator", "dcf": "the DCF calculator", "position": "the position size calculator",
               "kelly": "the Kelly calculator", "bond": "the bond calculator", "options": "the option payoff calculator",
@@ -21,7 +21,14 @@ class Lesson(LessonTemplate):
         self._tally = {"knew": 0, "seen": 0}
         r = anvil.server.call("get_lesson", args[0] if args else "")
         self.found.visible = bool(r.get("ok"))
-        self.missing.visible = not r.get("ok")
+        self.missing.visible = not r.get("ok") and not r.get("locked")
+        self.locked_box.visible = bool(r.get("locked"))
+        if r.get("locked"):  # lifetime access: only the first track is free once the gate is on
+            self.locked_title.text = r.get("title") or ""
+            state.heading(self.locked_title, 2)
+            state.set_attr(self.track_link, "href", router.href("track", r.get("track") or ""))
+            self.track_label.text = r.get("track_title") or ""
+            return
         if not r.get("ok"):
             self.track_link.visible = False
             return
@@ -82,6 +89,10 @@ class Lesson(LessonTemplate):
         self.score.text = "You knew %d of the %d cards you've graded here." % (self._tally["knew"], self._tally["seen"])
         if self._tally["seen"] == len(self._cards) and not self._done and state.me():
             self.score.text += " Nicely done. Mark the lesson as done below when you're ready."
+
+    @handle("unlock_button", "click")
+    def unlock_button_click(self, **event_args):
+        lifetime.offer("The full course")
 
     @handle("reveal_all_button", "click")
     def reveal_all_button_click(self, **event_args):
