@@ -86,6 +86,8 @@ The shares did better this year, but the 100 price gain was not promised. In a b
                  "False. Changes in what people pay per unit of profit can add to or cut returns for years, but they swing both ways and cannot compound forever. Dividends and earnings growth are the durable sources."),
                 ("Why are lenders paid before owners when a company fails?",
                  "Debt is a legal promise to pay; equity is a claim on whatever is left after all debts are paid. That priority is why bonds are usually less risky than shares, and also why their return is capped."),
+                ("A bond returns 5% in a year when inflation is 4%. What is the real return, exactly and roughly?", "Exactly 1.05 / 1.04 - 1 = about 0.96%; roughly 5% - 4% = 1%. The approximation works well when the numbers are small."),
+                ("You buy a token that pays no income because you expect someone to pay more for it next month. Is that saving, investing or speculating?", "Speculating: the return depends on someone else paying more later, not on dividends, earnings growth or interest that the asset produces."),
             ],
             "calc": None,
             "links": [
@@ -180,6 +182,7 @@ Inflation compounds too, but against you. At 3% a year, prices roughly double in
                  "About 24 years, using the rule of 72: 72 / 3 = 24."),
                 ("True or false: the compound formulas assume returns arrive smoothly every year.",
                  "True. They use a constant average return. Real returns vary a lot from year to year, so actual outcomes spread widely around the formula's answer."),
+                ("You add 1,000 at the end of every year for 10 years at 5%. What does it grow to?", "FV = 1,000 x (1.05^10 - 1) / 0.05 = 1,000 x (1.629 - 1) / 0.05 = about 12,578. You paid in 10,000; the rest is compounded growth."),
             ],
             "calc": "compound",
             "links": [
@@ -268,6 +271,7 @@ Same expected return, a quarter less volatility. With correlation 1 the answer w
                  "20%. With perfect correlation the funds move in lockstep, so mixing them gives no diversification benefit."),
                 ("What is a drawdown?",
                  "The fall from a previous peak to a later low, in percent. A portfolio that drops from 100,000 to 70,000 has a 30% drawdown."),
+                ("Two funds each have 20% volatility and a correlation of 0. What is the volatility of a 50/50 mix?", "Variance = 0.25 x 0.04 + 0.25 x 0.04 + 0 = 0.02, so volatility = square root of 0.02 = about 14.1%, well below 20% with the same expected return."),
             ],
             "calc": None,
             "links": [
@@ -352,6 +356,8 @@ The 0.95% fee gap looks tiny in any one year (95 on a 10,000 balance), but it is
                  "For example: the 401(k) or IRA in the United States, the ISA or SIPP in the United Kingdom, the TFSA or RRSP in Canada, and superannuation in Australia."),
                 ("Why is an index fund usually cheaper to run than an active fund?",
                  "It just copies an index, so it needs no team of analysts and trades only when the index changes. Less research and less trading mean lower costs."),
+                ("A fund charges 0.75% a year and you hold 40,000 in it. Roughly what does it cost this year?", "40,000 x 0.0075 = 300. The fee comes out of the balance every year, so it also loses the growth that money would have earned."),
+                ("An active fund charges 1% and an index fund 0.05%. What must the active manager do just to match the index fund?", "Beat the market by more than 0.95% a year, every year, after trading costs. Since the average active dollar earns the market return before costs, most do not manage it."),
             ],
             "calc": "compound",
             "links": [
@@ -441,6 +447,7 @@ Northwind Tools (fictional) shows a bid of 49.98 and an ask of 50.02.
                  "False. Once triggered it becomes a limit order, so if the price falls straight through your limit it will not fill and you keep the shares."),
                 ("What is a fractional share, and why is it useful?",
                  "Part of a single share, such as 0.25 of a 400 share for 100. It lets small, regular amounts be fully invested, even in high-priced shares."),
+                ("You buy 300 shares with a market order at the ask of 10.05 while the bid is 9.95. What would the spread cost you if you sold straight away?", "300 x (10.05 - 9.95) = 30, about 1% of the 3,015 you paid. That hidden cost is why spreads matter, especially in thinly traded shares."),
             ],
             "calc": None,
             "links": [
@@ -534,6 +541,7 @@ Your average cost is below the average price because the fixed 300 bought more u
                  "For example: selling after a fall and buying after a rise, chasing last year's best performer or hot tips, holding only a few stocks, ignoring fees, and checking the portfolio too often."),
                 ("What should decide your asset mix?",
                  "Mainly your time horizon and how much loss you could sit through without selling. The right mix is the one you will actually hold in a crash."),
+                ("Your essential spending is 2,500 a month. What emergency fund does the three-to-six-month guideline suggest?", "Between 3 x 2,500 = 7,500 and 6 x 2,500 = 15,000, kept in an easy-access account so a shock never forces you to sell investments at a bad time."),
             ],
             "calc": "compound",
             "links": [
@@ -586,6 +594,21 @@ If anyone could really do this, they would be one of the richest people alive wi
 The maths alone tells you the promise is false. No chart, testimonial or screenshot can change that.
 """,
             },
+            "example2": {"title": "Worked example: who wins in a pump and dump", "body": """
+Promoters quietly buy 2,000,000 shares of Glimmer Mining (fictional), a tiny company trading a few thousand shares a day, at an average of 0.10.
+
+`cost = 2,000,000 x 0.10 = 200,000`
+
+They post "100x incoming, buy before Monday" to their followers. The rush of buying pushes the price to 0.40, and the promoters sell into it at an average of 0.38.
+
+`proceeds = 2,000,000 x 0.38 = 760,000`, a profit of **560,000**.
+
+A follower who bought 5,000 at an average of 0.35 paid 1,750. Once the promoters stop buying and posting, nothing supports the price, and it slides back to 0.08:
+
+`5,000 x 0.08 = 400`, a loss of 1,350, or **77%**.
+
+The profit did not come from the company: there were no filings, no deal and no new sales. It came from the followers who bought last. That is why "buy before the announcement" from someone who already owns it is the clearest pump-and-dump sign.
+"""},
             "terms": [
                 ("Pump and dump", "A scheme where promoters hype a small stock or token they already own, then sell to the buyers they attracted, leaving them with the losses."),
                 ("Ponzi scheme", "A fraud that pays earlier investors with money from newer investors instead of from real profits, and collapses when new money dries up."),

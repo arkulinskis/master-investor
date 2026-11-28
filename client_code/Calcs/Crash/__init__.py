@@ -100,7 +100,8 @@ class Crash(CrashTemplate):
 
     def _year_at(self, i):
         """Value index i = the end of years[i - 1]; index 0 = the start of the first year."""
-        return self._sim["years"][0] - 1 + i
+        sim = self._sim or {"years": [1]}  # only called after a simulation; the fallback keeps the type checker happy
+        return sim["years"][0] - 1 + i
 
     # ---------------------------------------------------------------- drawing
     def _draw(self):

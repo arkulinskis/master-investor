@@ -82,6 +82,7 @@ If slippage rises to 0.06% in fast markets (6 per trade), costs become 15 per tr
                  "The bid-ask spread, slippage, financing costs on borrowed money or short positions, and often higher tax on short-term gains. All of them come out of the gross edge."),
                 ("You made money on 12 trades in three weeks. Do you have an edge?",
                  "You cannot tell yet. A dozen trades is far too few to separate skill from luck; you need many trades, all costs counted, and ideally results that hold in different market conditions."),
+                ("A strategy makes 15 per trade before costs over 500 trades a year, and costs are 12 per trade. What is the yearly net, and what if slippage adds 3 more per trade?", "Net 3 x 500 = 1,500 a year. With 3 more of slippage, costs are 15 per trade and the net is zero. Thin edges vanish quickly when costs rise."),
             ],
             "calc": None,
             "links": [],
@@ -132,6 +133,18 @@ Over the last 14 days, Northwind Tools shares had an **average daily gain of 1.2
 
 The last close of 44 is above the average, so a simple trend rule would read this as an uptrend. Before trading on either signal, you would test the exact rule, with costs, on many years and many stocks.
 """},
+            "example2": {"title": "Worked example: a moving-average rule meets costs and snooping", "body": """
+A fictional backtest on a broad index: hold the index when it closes above its 200-day moving average, move to cash when it closes below.
+
+1. **Gross result:** 9.0% a year over 20 years, with smaller drawdowns than buying and holding.
+2. **Trading:** the rule switched in and out 12 times a year on average (12 round trips). At 0.25% per round trip for spread, slippage and commission: 12 x 0.25% = **3.0%** a year.
+3. **Net:** 9.0% - 3.0% = **6.0%** a year.
+4. **Buy and hold:** 8.5% a year with almost no trading.
+
+Now the snooping question: the researcher tried 40 averages, from 20 days to 300 days, and 200 happened to be the best. With 40 tries, the winner's 9.0% is likely to overstate the true result. A fair test would choose the length on the first 10 years and judge it only on the last 10.
+
+The drawdown benefit can be real, which is why trend rules are studied seriously; but the exact settings and costs decide whether there is anything left.
+"""},
             "terms": [
                 ("Support and resistance", "Price zones where falls (support) or rises (resistance) have stalled before and that many traders watch."),
                 ("Moving average", "The average closing price over the last N periods, recalculated each day, used to smooth out noise and define trend."),
@@ -156,6 +169,7 @@ The last close of 44 is above the average, so a simple trend rule would read thi
                  "Testing many rules or settings on the same history and keeping the best. The winner often looks good by chance and fails on new data."),
                 ("Why is volume watched alongside price?",
                  "A move on heavy volume shows many participants acting, so traders treat it as more meaningful than the same move on thin volume, which can be pushed around by a few orders."),
+                ("A trend rule shows 9% a year before costs and makes 12 round trips a year at 0.25% each. Buy and hold made 8.5% with almost no costs. What does the rule really make?", "Costs are 12 x 0.25% = 3% a year, so about 6% net, worse than buy and hold's 8.5%. And if it was the best of many rules tested, even the 9% is probably flattered by data snooping."),
             ],
             "calc": None,
             "links": [],
@@ -211,6 +225,25 @@ You send a **market order to buy 2,000 shares**:
 
 Slippage against the mid: 20.0355 - 20.01 = 0.0255 per share, or 0.0255 / 20.01 = about **0.13%**, which is 2,000 x 0.0255 = **51** in total. A limit order at 20.03 would have filled 1,300 shares and left 700 waiting.
 """},
+            "example2": {"title": "Worked example: make or take liquidity?", "body": """
+You want 10,000 shares of Bluefin Logistics. Best bid **50.00**, best ask **50.02**, with 10,000 shares on offer at 50.02. The venue charges takers **0.003** a share and pays makers a rebate of **0.002** a share.
+
+**Option A, market order (take):**
+
+- Shares: 10,000 x 50.02 = 500,200
+- Fee: 10,000 x 0.003 = 30
+- Total **500,230**
+
+**Option B, limit order at 50.00 (make), if a seller comes to you:**
+
+- Shares: 10,000 x 50.00 = 500,000
+- Rebate: 10,000 x 0.002 = 20
+- Total **499,980**
+
+Saving if B fills: 500,230 - 499,980 = **250**, about 0.05%.
+
+The catch is the risk of not filling. Suppose good news arrives while you wait and the stock moves to 50.10. Buying then costs 10,000 x 50.10 + 30 = 501,030, which is 800 more than Option A. Resting orders also tend to fill when someone better informed is selling to you. That trade-off, a small saving against the chance of missing the move, is the daily decision of every execution desk.
+"""},
             "terms": [
                 ("Limit order book", "The list of resting buy and sell limit orders at each price, which incoming orders trade against."),
                 ("Bid-ask spread", "The gap between the best price buyers are offering (bid) and the best price sellers are asking (ask)."),
@@ -236,6 +269,7 @@ Slippage against the mid: 20.0355 - 20.01 = 0.0255 per share, or 0.0255 / 20.01 
                  "A market maker pays a broker to route customer orders to it. Critics fear brokers may pick routing by payment rather than best execution; it is allowed in some countries and banned or restricted in others."),
                 ("Why does a large order push the price against you?",
                  "It uses up the cheapest offers and must climb to worse prices, and other traders who see persistent buying raise their offers because a large buyer may be informed. This is market impact."),
+                ("Taking liquidity costs 0.003 a share and resting orders earn a 0.002 rebate. Buying 10,000 shares: a market order at 50.02 or a resting limit that fills at 50.00. What is the cost difference?", "Market order: 500,200 + 30 fee = 500,230. Limit fill: 500,000 - 20 rebate = 499,980. The limit saves 250, about 0.05%, but only if it fills; if the price runs away you may pay more later."),
             ],
             "calc": None,
             "links": [],
@@ -317,6 +351,7 @@ If the stock gaps down to 36.00 overnight, you exit at 36.00: a loss of 4.00 x 2
                  "Recovery is asymmetric: from 50% of the starting value you need a 100% gain to get back to even. Keeping losses small matters more than chasing big gains."),
                 ("Why is moving a stop further away a serious mistake?",
                  "It enlarges the loss beyond the planned 1R, so your position size, expectancy and risk-of-ruin numbers no longer hold. Losses that were meant to be small become large."),
+                ("Account 30,000, risk 2% per trade, entry 12.00, stop 11.40. How many shares, and what is the position worth?", "Risk = 30,000 x 2% = 600. Stop distance = 0.60. Shares = 600 / 0.60 = 1,000, a position worth 12,000, while only 600 is at risk if the stop fills as planned."),
             ],
             "calc": "position",
             "links": [],
@@ -374,6 +409,15 @@ You borrow the equivalent of 100,000 in Ferro and hold 100,000 in Lumen deposits
 
 This is the carry trade's shape: small, steady gains that can be erased by one sharp currency move, which tends to come in market panics.
 """},
+            "example2": {"title": "Worked example: merger arbitrage on one deal", "body": """
+Harbour Mills (fictional) agrees to be bought for **50.00** a share in cash. The deal should close in about **6 months**. Before the offer the shares traded at **35.00**; now they trade at **46.50**.
+
+1. **If the deal closes:** gain 50.00 - 46.50 = **3.50** a share, or 3.50 / 46.50 = **7.5%** in six months.
+2. **If the deal fails** (a regulator blocks it, financing falls through), the shares probably drop back towards 35.00: loss **11.50** a share, or 24.7%.
+3. **Implied probability:** the price balances the two outcomes when p x 3.50 = (1 - p) x 11.50, so p = 11.50 / (3.50 + 11.50) = **76.7%**.
+
+So the trade only makes money on average if you think the deal is more likely to close than about 77%. The shape is typical of the family: a modest, likely gain against a rarer, much larger loss, many of which can arrive together when markets panic and deals get pulled. That is why merger arbitrage portfolios hold many deals and size each one so a single failure is survivable.
+"""},
             "terms": [
                 ("Trend following", "A strategy that buys assets in rising trends and sells those in falling trends, holding while the trend lasts."),
                 ("Mean reversion", "A strategy betting that prices far from a typical level will move back towards it."),
@@ -398,6 +442,7 @@ This is the carry trade's shape: small, steady gains that can be erased by one s
                  "When prices move sharply in one direction against the inventory it holds, often because better-informed traders are taking the other side of its quotes."),
                 ("Why combine strategy families such as trend and carry?",
                  "They tend to make and lose money at different times, so combining them can smooth returns. The benefit can shrink in a crisis when many strategies fall together."),
+                ("A takeover target trades at 46.50 against a cash offer of 50 and would fall to about 35 if the deal failed. What completion probability makes the trade break even?", "Gain if it closes 3.50, loss if it fails 11.50. Break-even p solves p x 3.50 = (1 - p) x 11.50, so p = 11.50 / 15.00 = about 77%. The market is pricing roughly that chance."),
             ],
             "calc": None,
             "links": [],
@@ -461,6 +506,19 @@ Your journal for the month shows **20 trades**: **8 winners** averaging **300**,
 
 **Rule breaks:** 4 of the 12 losers were trades outside the plan, losing 250 each (1,000 in total). Without them, 16 trades would have netted 2,400 - 800 = **1,600**, a profit factor of **3.0**. The lesson from this review is about discipline, not the strategy.
 """},
+            "example2": {"title": "Worked example: a review in R, with a daily loss limit", "body": """
+Ten journal entries this week, results in R: +2, -1, -1, +3, -1, -1, -1, -1, +2, -0.5.
+
+1. Winners: 3 trades, +7R in total, average **+2.33R**.
+2. Losers: 7 trades, -6.5R in total, average **-0.93R**.
+3. Net: 7 - 6.5 = **+0.5R**; expectancy = 0.5 / 10 = **+0.05R** per trade.
+4. Profit factor: 7 / 6.5 = **1.08**.
+5. Win rate: 3 / 10 = **30%**. Check: 0.30 x 2.33 - 0.70 x 0.93 = 0.70 - 0.65 = +0.05R.
+
+Now the daily loss limit of **3R**. On Wednesday, trades 5, 6 and 7 were three straight -1R losses, so the plan said stop for the day. The journal shows a fourth trade taken that afternoon, trade 8, another -1R, tagged "off-plan, wanted it back". Following the limit would have made the week +1.5R instead of +0.5R.
+
+Ten trades cannot prove an edge either way. What the review can show is behaviour: the rule break cost a full R, which is more than the strategy earned all week.
+"""},
             "terms": [
                 ("Trade plan", "A written set of rules for a trade or setup: entry, stop, exit, size and when to skip, made before trading."),
                 ("Trading journal", "A record of every trade with prices, size, result, reasons and emotions, used for later review."),
@@ -486,6 +544,7 @@ Your journal for the month shows **20 trades**: **8 winners** averaging **300**,
                  "A winner that broke the rules or worked by luck reinforces bad habits. Reviewing it shows whether the process was right, not just the result."),
                 ("How do you measure what rule breaks cost you?",
                  "Tag each journal entry as on-plan or off-plan, then compare the results of the two groups. The difference shows the cost of indiscipline separately from the strategy itself."),
+                ("Ten trades in R: winners +2, +3 and +2; the seven losers total -6.5R. What are the expectancy and the profit factor?", "Net = 7 - 6.5 = +0.5R, so expectancy = 0.5 / 10 = +0.05R per trade. Profit factor = 7 / 6.5 = about 1.08: barely positive, and far too few trades to trust."),
             ],
             "calc": None,
             "links": [],

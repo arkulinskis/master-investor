@@ -58,6 +58,16 @@ Imagine a bad year: stocks **-40%**, bonds **+5%**, cash **0%**. Each portfolio 
 
 Ask yourself honestly which loss you could watch without selling. That answer matters as much as the expected return.
 """},
+            "example2": {"title": "Worked example: home bias in one bad year", "body": """
+An investor in Northland (a fictional country) holds 200,000 in shares. Northland is about **3%** of world stock market value, but the investor keeps **80%** of their shares at home, because the names feel familiar.
+
+A bad year hits Northland: its banks and energy firms dominate the local index, and both slump. Northland shares fall **30%**; the rest of the world falls **5%**.
+
+1. **Home-biased, 80/20:** 0.8 x -30% + 0.2 x -5% = -24% - 1% = **-25%**. The 200,000 becomes 150,000, a loss of 50,000.
+2. **Global weights, 3/97:** 0.03 x -30% + 0.97 x -5% = -0.9% - 4.85% = **-5.75%**. The 200,000 becomes 188,500, a loss of 11,500.
+
+Same investor, same year, a 38,500 difference. Of course home markets sometimes beat the world, and there can be reasons to hold more at home (currency of future spending, costs, taxes). The point is that 80% in 3% of the world is a large, concentrated bet on one economy, one currency and a few big companies, and it should be a choice rather than a habit.
+"""},
             "terms": [
                 ("Asset allocation", "How a portfolio is divided between broad asset classes such as stocks, bonds and cash."),
                 ("Asset class", "A group of investments that behave similarly, such as shares, bonds, cash or property."),
@@ -73,6 +83,8 @@ Ask yourself honestly which loss you could watch without selling. That answer ma
                 ("True or false: risk tolerance is what you say on a questionnaire.", "Mostly false. Real risk tolerance shows in what you do when your portfolio is down sharply. Many people overestimate it in calm markets."),
                 ("Do high-quality government bonds always rise when stocks fall?", "No. They often have, but when inflation and interest rates jump, bonds and stocks can fall together."),
                 ("Why might a lower-return allocation give you a better result than a higher-return one?", "If you can stick with it through a crash. Selling a riskier portfolio at the bottom locks in losses and can leave you far worse off than steady, lower expected returns."),
+                ("In a bad year stocks fall 40% and bonds rise 5%. What does a 50/50 stocks/bonds portfolio return?", "0.5 x (-40%) + 0.5 x 5% = -20% + 2.5% = -17.5%. The bond half cushions the fall but cannot cancel it."),
+                ("Your home market is 3% of world stock value but 80% of your shares. It falls 30% while the rest of the world falls 5%. How do you compare with a global index?", "You: 0.8 x -30% + 0.2 x -5% = -25%. Global weights: 0.03 x -30% + 0.97 x -5% = about -5.8%. Home bias turned a mild global year into a deep loss."),
             ],
             "calc": "compound",
             "links": [
@@ -150,6 +162,7 @@ Fictional inputs: **Stock fund** expected return 8%, volatility 20%. **Bond fund
                 ("Why does CAPM say company-specific risk earns no reward?", "Because it can be diversified away for free by holding many stocks, so investors do not need to be paid for bearing it. Only systematic, market-wide risk is rewarded."),
                 ("Why do portfolio optimisers often produce extreme, odd portfolios?", "Expected returns are very hard to estimate, and optimisers pile into whatever looks best, so small errors in the inputs become large, concentrated bets."),
                 ("True or false: diversification works best in a market crash.", "False. Correlations between risky assets tend to rise in crises, so many holdings fall together just when diversification is most needed."),
+                ("You raise one fund's expected return from 7% to 7.5% and the optimiser moves its weight from 30% to 85%. What does that tell you?", "That the optimiser amplifies small input changes into extreme portfolios. Expected returns are too uncertain for that precision, so treat the output with suspicion and constrain it."),
             ],
             "calc": None,
             "links": [
@@ -303,6 +316,7 @@ Full Kelly maximises growth only if your inputs are exactly right, and in market
                 ("Why is overbetting worse than underbetting relative to Kelly?", "Growth falls off faster above Kelly than below it. At about twice Kelly, expected long-run growth drops to roughly zero or below, even with a real edge."),
                 ("Target volatility 12%, asset volatility 30%. What weight does volatility targeting give?", "12% / 30% = 40% of the portfolio."),
                 ("True or false: a stop-loss guarantees your loss is capped at your planned risk.", "False. Prices can gap past a stop, for example overnight or on news, so the actual loss can be larger than planned."),
+                ("Volatility targeting at 10%: an asset's volatility is 20%, then a market shock lifts it to 40%. What happens to its weight?", "It falls from 10% / 20% = 50% to 10% / 40% = 25%. The rule cuts the position automatically as the market gets wilder."),
             ],
             "calc": "kelly",
             "links": [],
@@ -358,6 +372,18 @@ Tax rules differ by country, so check your own. Some ideas apply widely:
 - 1% fee: 100,000 x 1.05^30 = **432,194**
 - The fee cost **142,155**, about a quarter of the no-fee result.
 """},
+            "example2": {"title": "Worked example: a threshold band through a year", "body": """
+Target **60/40** with a band of **5 points**: act only if stocks go above 65% or below 55%. Start: stocks 60,000, bonds 40,000. Bonds stay flat all year to keep the sums simple.
+
+1. Quarter 1, stocks +8%: 60,000 x 1.08 = 64,800. Total 104,800, stocks **61.8%**. Inside the band: do nothing.
+2. Quarter 2, stocks +6%: 64,800 x 1.06 = 68,688. Total 108,688, stocks **63.2%**. Do nothing.
+3. Quarter 3, stocks +7%: 68,688 x 1.07 = 73,496. Total 113,496, stocks **64.8%**. Still inside.
+4. Quarter 4, stocks +4%: 73,496 x 1.04 = 76,436. Total 116,436, stocks **65.6%**. Outside the band.
+
+Rebalance: target stocks 0.60 x 116,436 = 69,862, so sell **6,574** of stocks and buy bonds.
+
+The band rule traded once this year; quarterly calendar rebalancing would have traded four times, with four sets of costs and, in a taxable account, four taxable sales. If new contributions were coming in, sending the next 10,000 or so to bonds would have done most of the job with no sale at all.
+"""},
             "terms": [
                 ("Rebalancing", "Trading or directing cash flows to bring a portfolio back to its target allocation."),
                 ("Threshold rebalancing", "Rebalancing only when a holding drifts outside a set band around its target."),
@@ -374,6 +400,7 @@ Tax rules differ by country, so check your own. Some ideas apply widely:
                 ("What do wash-sale-type rules do?", "In several countries, they deny or delay a tax loss if you buy back the same or a substantially identical investment within a set period. The exact rules differ by country."),
                 ("What is asset location?", "Putting heavily taxed holdings, often interest-paying bonds, in tax-advantaged accounts and more tax-efficient ones in taxable accounts, where local rules allow."),
                 ("True or false: rebalancing more often is always better.", "False. Very frequent rebalancing adds trading costs and, in taxable accounts, tax bills, often without meaningfully reducing risk."),
+                ("Target 60/40 with a 5-point band. The portfolio is now stocks 76,436 and bonds 40,000. Do you act, and what is the trade?", "Yes: stocks are 76,436 / 116,436 = 65.6%, outside the 65% band. Target stocks 0.6 x 116,436 = 69,862, so sell about 6,574 of stocks and buy bonds (or send new money to bonds)."),
             ],
             "calc": "compound",
             "links": [
@@ -445,6 +472,7 @@ On these assumptions, selling the loser is the better decision on both the thesi
                 ("Last year's best-performing fund is advertised everywhere. Which bias pulls you towards it?", "Recency bias, often with herding: giving recent results too much weight and following the crowd. Past top performance is a weak guide to future results."),
                 ("Why judge decisions by your reasoning rather than the outcome?", "Good decisions can lose money and bad ones can win by luck. A decision journal lets you check whether your reasoning held up, which is what you can improve."),
                 ("True or false: knowing about biases is enough to avoid them.", "False. Awareness helps a little, but biases act in the moment. Rules, checklists and automation set in advance work far better."),
+                ("You paid 28,571 for a holding now worth 20,000. What gain gets you back to even, and is that a reason to keep it?", "28,571 / 20,000 - 1 = about 42.9%. It is not a reason to hold: that is anchoring on your purchase price. Ask whether you would buy it today at 20,000."),
             ],
             "calc": "crash",
             "links": [],

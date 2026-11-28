@@ -196,6 +196,10 @@ def lesson_html(o, lesson_id):
     ex = L["example"]
     ex_html = ('<section class="ex" aria-labelledby="ex-h"><h2 id="ex-h">%s</h2><div class="body">%s</div></section>'
                % (_esc(ex["title"]), md(ex["body"]))) if ex else ""
+    ex2 = L.get("example2")
+    if ex2:
+        ex_html += ('<section class="ex" aria-labelledby="ex2-h"><h2 id="ex2-h">%s</h2><div class="body">%s</div></section>'
+                    % (_esc(ex2["title"]), md(ex2["body"])))
     links = ("<h2>Go further</h2><ul class=\"links\">%s</ul>" % "".join(
         '<li><a href="%s" rel="noopener">%s</a></li>' % (_esc(u), _esc(lab)) for lab, u in L["links"])) if L["links"] else ""
     pager = '<nav class="pager" aria-label="Lessons">%s%s</nav>' % (

@@ -104,6 +104,7 @@ Three fictional companies:
                 ("How does an equal-weighted index differ from a cap-weighted one?", "Each member has the same weight rather than a weight based on market value, so it tilts towards smaller companies and must be rebalanced regularly."),
                 ("Why be cautious about assuming IPOs are bargains?", "The sellers know the business best and choose the timing and price. Several studies find IPOs as a group have tended to lag comparable shares in the following years."),
                 ("What do dual-class shares usually separate?", "Economic ownership from control: one class, often held by founders, carries extra votes, while public shareholders get fewer or no votes."),
+                ("A share at 60 pays a 1.20 dividend and goes ex-dividend tomorrow. What usually happens to the price, and is the holder richer?", "The price typically opens about 1.20 lower, near 58.80. The holder is not richer: 58.80 in shares plus 1.20 in cash is still 60. The dividend moves value from the share to your account."),
             ],
             "calc": None,
             "links": [
@@ -398,6 +399,7 @@ drifts down to 80 by expiry, a loss of 2 / 82 = about **2.4%** for the month whi
                 ("Why do leveraged ETFs decay in choppy markets?", "They reset leverage daily, so they multiply each day's return, and in up-and-down markets the compounded losses outweigh the gains. The fund can fall even if the index ends flat."),
                 ("After a 50% loss, what gain do you need to break even?", "100%. Half the capital must double to return to the start, which is why leveraged losses are so hard to recover from."),
                 ("True or false: a 3x leveraged ETF held for a year returns three times the index's yearly return.", "False. It targets three times each daily return. Over longer periods compounding makes the result differ, often worse in volatile markets and sometimes better in steady trends."),
+                ("An oil contract covers 1,000 barrels bought at 80, with initial margin 8,000 and maintenance margin 6,000. At what price do you get a margin call?", "A margin call comes when losses exceed 8,000 - 6,000 = 2,000, which is 2 per barrel on 1,000 barrels. So below 78, a fall of only 2.5%."),
             ],
             "calc": None,
             "links": [],
@@ -479,6 +481,22 @@ The same shares gave anything from 2.6% to 13.4% depending on the currency. Hedg
 also removes the chance of a currency gain.
 """,
             },
+            "example2": {"title": "Worked example: what '2 and 20' does over ten years", "body": """
+An investor puts 1,000,000 into a fictional private fund, Larchmont Partners, which earns **10%** a year before fees. Simplified fee model: 2% of assets a year, then 20% of the profit left after that fee.
+
+One year:
+
+1. Gross profit: 1,000,000 x 10% = 100,000
+2. Management fee: 1,000,000 x 2% = 20,000, leaving 80,000
+3. Performance fee: 80,000 x 20% = 16,000
+4. Investor keeps 64,000, a net return of **6.4%**
+
+Over ten years at 6.4% net: 1.064^10 = **1.860**, so 1,000,000 becomes about 1,860,000.
+
+Compare a listed index fund earning **9%** gross with a 0.1% fee: 8.9% net, and 1.089^10 = **2.346**, so about 2,346,000.
+
+The private fund earned a full point more before fees but ended about 486,000 behind. To match the index fund it would need to earn roughly 13.1% gross a year (13.1% - 2% = 11.1%, then 80% of that is 8.9%), and do it while locking the money up for years.
+"""},
             "terms": [
                 ("Currency hedging", "Using contracts such as forwards to remove most of the effect of exchange rate moves on foreign holdings."),
                 ("Commodity", "A raw material such as oil, metals or crops, traded in standard grades."),
@@ -495,6 +513,7 @@ also removes the chance of a currency gain.
                 ("What does '2 and 20' mean for a private fund?", "A management fee of 2% of assets a year plus 20% of the profits, a traditional fee model for private equity and hedge funds."),
                 ("Why can private market investments look less risky than they are?", "Their values are estimated by the manager, often quarterly, so reported prices move smoothly, while the underlying risk can be the same as or higher than listed shares."),
                 ("True or false: commodities produce a reliable long-term return like dividends from shares.", "False. Commodities pay no income and their long-run real returns have historically been modest; the main argument for them is protection when inflation surprises."),
+                ("A '2 and 20' fund earns 10% gross on 1,000,000 in a year. If the 20% is taken on profit after the 2% fee, what does the investor keep?", "Management fee 20,000, leaving 80,000 of profit; performance fee 20% x 80,000 = 16,000. The investor keeps 64,000, a 6.4% net return from 10% gross."),
             ],
             "calc": None,
             "links": [],
