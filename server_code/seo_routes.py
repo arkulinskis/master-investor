@@ -32,23 +32,27 @@ SEO = {
   "open source trading libraries",
   "investment fees calculator",
   "stock market crash history",
-  "investment scam red flags"
+  "investment scam red flags",
+  "ETF tracking difference explained",
+  "bond ladder explained",
+  "REIT cap rate and NAV",
+  "option Greeks explained"
  ],
  "type": "Service",
  "category": "EducationalApplication",
  "audience": "Beginners starting to invest, self-directed investors who want to value companies, and traders moving toward quantitative methods",
  "about": [
-  "Master Investor is a free course in investing, from your first index fund to how quantitative investors work. Nine tracks and 55 short lessons cover foundations, reading financial statements, valuing a company (multiples, discounted cash flow, discount rates, reverse DCF, moats), markets and instruments, macro, portfolio and risk, trading, the quant's world (factors, backtesting, statistical arbitrage, execution, machine learning, option pricing) and where investing data comes from, plus a lesson on spotting hype and too-good-to-be-true offers. Every lesson is also a plain web page at /lessons.",
+  "Master Investor is a free course in investing, from your first index fund to how quantitative investors work. Eleven tracks and 67 short lessons cover foundations, reading financial statements, valuing a company (multiples, discounted cash flow, discount rates, reverse DCF, moats), markets and instruments, macro, portfolio and risk, trading, the quant's world (factors, backtesting, statistical arbitrage, execution, machine learning, option pricing) where investing data comes from, investing in the real world (ETFs and index funds, tax-sheltered accounts in several countries, bond ladders and credit, REITs, crypto risks, behavioural finance) and advanced deep dives (option Greeks and spreads, earnings calls, stress tests, backtest overfitting and a capstone company case), plus a lesson on spotting hype and too-good-to-be-true offers. Every lesson is also a plain web page at /lessons.",
   "Every lesson ends with question cards whose answers stay hidden until you reveal them. You answer in your head, reveal, and say whether you knew it; cards you know come back after days or weeks, cards you miss come back sooner. A placement check suggests where to start. Eight calculators (compound growth with fees, DCF with a sensitivity grid, bond price and duration, option payoff, Sharpe and Sortino, position size, Kelly, and a crash rehearsal that replays real US market history and asks whether you would hold or sell at the low point) and a library of data sources, open-source GitHub projects and books round it out. It is education, not financial advice."
  ],
  "features": [
-  "9 tracks, 55 lessons and 441 hide-and-reveal question cards, beginner to pro",
+  "11 tracks, 67 lessons, 603 hide-and-reveal question cards and 100 step-by-step worked examples, beginner to pro",
   "Every lesson as a public web page at /lessons, with its cards as open-to-reveal questions",
   "Spaced-repetition review schedule, daily streak and progress per track",
   "A 12-card placement check that suggests where to start, and a Hype check deck of made-up social posts",
   "Crash rehearsal: replay real US returns since 1928 (Damodaran, NYU Stern), decide hold or cash at the low point, then see what happened",
   "Eight calculators: compound growth with fees, DCF, bond price, option payoff, Sharpe and Sortino, position size, Kelly, crash rehearsal",
-  "A library of 32 data sources, 31 open-source GitHub projects and 18 books",
+  "A library of 38 data sources, 31 open-source GitHub projects and 18 books",
   "A glossary of every key term, linked to its lesson"
  ],
  "faq": [
@@ -144,10 +148,22 @@ SEO = {
   "/lessons/data-pitfalls",
   "/lessons/research-workflow",
   "/lessons/open-source-toolkit",
-  "/lessons/alternative-data"
+  "/lessons/alternative-data",
+  "/lessons/etfs-index-investing",
+  "/lessons/accounts-and-wrappers",
+  "/lessons/bond-portfolios",
+  "/lessons/reits-real-estate",
+  "/lessons/crypto-risks",
+  "/lessons/behavioural-finance",
+  "/lessons/options-greeks",
+  "/lessons/option-strategies",
+  "/lessons/earnings-calls",
+  "/lessons/stress-tests",
+  "/lessons/backtest-overfitting",
+  "/lessons/capstone-case"
  ],
  "site": "https://master-investor.anvil.app",
- "updated": "2026-11-20",
+ "updated": "2026-11-28",
  "icon": "icon-512.png",
  "colors": {
   "bg": "#ffffff",
