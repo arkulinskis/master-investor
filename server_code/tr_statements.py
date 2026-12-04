@@ -90,6 +90,8 @@ Restructuring charges, asset write-downs, lawsuit settlements and gains on selli
                  "Revenue minus cost of goods sold gives gross profit; minus operating expenses gives operating income; minus interest and other items gives pre-tax income; minus tax gives net income."),
                 ("True or false: a supermarket with a 3% operating margin must be a worse business than a software firm with a 30% margin.",
                  "False. Normal margins differ hugely by industry. A supermarket turns its assets over many times a year, so compare margins against peers and the company's own history."),
+                ("Revenue 800, cost of goods sold 520, operating expenses 180, interest 20, tax 25%. What are net income and the net margin?", "Gross profit 280, operating income 100, pre-tax income 80, tax 20, net income 60. Net margin = 60 / 800 = 7.5%."),
+                ("Operating income is 80 on revenue of 500, after a 10 restructuring charge. What are the reported and underlying operating margins, and which is honest if the charge comes every year?", "Reported 80 / 500 = 16%; underlying 90 / 500 = 18%. If 'restructuring' recurs every year, it is a normal cost and 16% is the honest figure."),
             ],
             "calc": None,
             "links": [
@@ -192,6 +194,8 @@ If the shares trade at 15, the market values Northwind at three times its book v
                  "False. Most assets are carried at historical cost less depreciation. Many valuable things, such as a home-grown brand, may not appear at all."),
                 ("Why might you prefer tangible book value to book value?",
                  "Tangible book value removes goodwill and other intangibles, which often cannot be sold separately and may be worth much less in a crisis. It is a stricter measure of asset backing."),
+                ("Equity is 600, of which goodwill is 150, and there are 90 million shares. What are book value and tangible book value per share?", "Book value 600 / 90 = 6.67 per share. Tangible book value (600 - 150) / 90 = 5.00 per share, the stricter measure because goodwill cannot be sold on its own."),
+                ("Two companies' profits both fall 40%. One has net cash of 100, the other net debt of 500. Which is more at risk, and why?", "The one with net debt: interest and repayments still fall due while profits shrink, so it can run short of cash. The net-cash company has room to survive a bad year."),
             ],
             "calc": None,
             "links": [],
@@ -291,6 +295,7 @@ A healthy mature company usually shows positive operating cash flow, negative in
                  "False. Profit follows accrual rules. Fast growth tied up in receivables and inventory, or heavy capex and debt repayments, can drain cash even while profits are reported."),
                 ("What does a typical mature, healthy company's cash flow pattern look like?",
                  "Positive operating cash flow, negative investing cash flow (capex) and negative financing cash flow (dividends, buybacks, debt repayment)."),
+                ("Net income 100, depreciation 40, receivables up 25, inventory up 10, payables up 15. What is cash from operations?", "100 + 40 - 25 - 10 + 15 = 120. Depreciation is added back; rising receivables and inventory use cash, rising payables provide it."),
             ],
             "calc": "dcf",
             "links": [],
@@ -386,6 +391,7 @@ From the earlier statements (millions): revenue 500, operating income 80, D&A 25
                  "NOPAT = operating income x (1 - tax rate). Invested capital is usually equity plus debt minus cash. ROIC = NOPAT / invested capital."),
                 ("True or false: a current ratio below 1 always means a company is in trouble.",
                  "False. Some businesses, such as supermarkets, collect cash from customers before paying suppliers and run safely below 1. Compare with peers and look at cash flow."),
+                ("Operating income 120, tax rate 25%, equity 400, debt 300, cash 100. What is ROIC?", "NOPAT = 120 x (1 - 0.25) = 90. Invested capital = 400 + 300 - 100 = 600. ROIC = 90 / 600 = 15%, value-creating if the cost of capital is lower."),
             ],
             "calc": None,
             "links": [
@@ -471,6 +477,7 @@ Last year hand tools had revenue 370 and software 100. Group revenue grew from 4
                  "A 10-Q is a US company's quarterly report, with unaudited financial statements. An 8-K reports major events between regular reports, such as an acquisition, a change of auditor or a leadership change."),
                 ("True or false: an unqualified audit opinion means the company is a good investment.",
                  "False. A clean opinion means the auditor found the statements fairly presented under the accounting rules. It says nothing about whether the business is good or the shares fairly priced."),
+                ("Management guided to 6% growth at the midpoint three years running and delivered 4%, 3% and 5%. This year it guides to 7%. How might you use that?", "It has missed its midpoint by 2, 3 and 1 points, about 2 points on average, so a sceptical working estimate is nearer 5%, and you would ask on the call why this year's guide is more reliable."),
             ],
             "calc": None,
             "links": [

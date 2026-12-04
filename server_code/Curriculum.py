@@ -14,10 +14,12 @@ from . import DemoData
 from . import lib_data
 from . import Lifetime
 from . import tr_foundations, tr_statements, tr_valuation, tr_instruments, tr_macro, tr_portfolio, tr_trading, tr_quant, tr_data
+from . import tr_practical, tr_deepdives
 
 # The ladder, in teaching order. icon = a name from UI.ICONS (theme/assets/app-kit.js).
 TRACK_MODULES = [(tr_foundations, "coins"), (tr_statements, "file"), (tr_valuation, "scale"), (tr_instruments, "layers"),
-                 (tr_macro, "bank"), (tr_portfolio, "target"), (tr_trading, "pulse"), (tr_quant, "flask"), (tr_data, "code")]
+                 (tr_macro, "bank"), (tr_portfolio, "target"), (tr_practical, "globe"), (tr_trading, "pulse"),
+                 (tr_quant, "flask"), (tr_data, "code"), (tr_deepdives, "grad")]
 LEVELS = ["Beginner", "Intermediate", "Advanced", "Pro"]
 
 _idx: dict = {}
@@ -152,9 +154,11 @@ def get_lesson(lesson_id):
              for k in range(len(L["cards"]))]
     t = ix["by_track"][L["track"]]
     ex = L["example"]
+    ex2 = L.get("example2")
     return C.ok(lesson={
         "id": L["id"], "title": L["title"], "level": L["level"], "minutes": L["minutes"], "summary": L["summary"],
         "body": unwrap(L["body"]), "example": {"title": ex["title"], "body": unwrap(ex["body"])} if ex else None,
+        "example2": {"title": ex2["title"], "body": unwrap(ex2["body"])} if ex2 else None,
         "calc": L["calc"],
         "terms": [{"term": a, "definition": b} for a, b in L["terms"]],
         "links": [{"label": a, "url": b} for a, b in L["links"]],

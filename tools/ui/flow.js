@@ -44,7 +44,7 @@
     await click('.anvil-role-sx-reveal button');
     await until(() => shown('.anvil-role-sx-value').length, 'hero revealed');
     ok(/49\.95/.test(txt($('.anvil-role-sx-value'))) && vis($('.sx-note')), 'landing: Reveal shows 49.95 and the explanation');
-    ok(shown('a.lg-row').length === 9, 'landing: the ledger lists 9 tracks');
+    ok(shown('a.lg-row').length === 11, 'landing: the ledger lists 11 tracks');
     ok(shown('.lp-try .rv').length === 3, 'landing: three sample cards');
     const card0 = shown('.lp-try .rv')[0];
     ok(!vis(card0.querySelector('.rv-answer')), 'sample card: answer hidden');
@@ -55,10 +55,10 @@
     ok(true, 'sample card: reveal, then Got it tells guests to sign in to keep a schedule');
 
     // ---- learn: tracks, level filter, search
-    await page('#learn', () => shown('.tc-card').length === 9, 'learn');
-    ok(true, 'learn: nine track cards');
+    await page('#learn', () => shown('.tc-card').length === 11, 'learn');
+    ok(true, 'learn: eleven track cards');
     await click('.anvil-role-seg button', 'Pro');
-    await until(() => shown('.tc-card').length >= 1 && shown('.tc-card').length < 9, 'filtered');
+    await until(() => shown('.tc-card').length >= 1 && shown('.tc-card').length < 11, 'filtered');
     ok(true, 'learn: the level filter narrows the tracks');
     await click('.anvil-role-seg button', 'All levels');
     type($('.ln-search input'), 'duration');
@@ -66,7 +66,7 @@
     await until(() => shown('.lr-row').length >= 1 && /duration/.test(location.hash), 'search results');
     ok(shown('.lr-row').some((r) => /Bonds/.test(txt(r))), 'learn: searching "duration" finds the bonds lesson');
     await click('.anvil-role-btn button', 'Back to all tracks');
-    await until(() => shown('.tc-card').length === 9, 'back to tracks');
+    await until(() => shown('.tc-card').length === 11, 'back to tracks');
 
     // ---- track page
     await page('#track/valuation', () => shown('.lr-row').length >= 5, 'valuation track');
@@ -85,6 +85,9 @@
     await until(() => shown('.page-lesson .rv-answer').length === shown('.page-lesson .rv').length, 'all revealed');
     ok(vis($('.ls-guest')), 'lesson: Reveal all opens every card; guests see the sign-up note');
     ok(/discount/i.test(txt($('.tk-next'))), 'lesson: next-lesson link');
+    ok($$('.ls-example').filter(vis).length === 1, 'lesson: no second example box when the lesson has none');
+    await page('#lesson/etfs-index-investing', () => $$('.ls-example').filter(vis).length === 2 && shown('.page-lesson .rv').length === 9, 'etf lesson');
+    ok(/2x daily/.test(txt($$('.ls-example').filter(vis)[1])), 'lesson: a second worked example shows under the first');
 
     // ---- glossary + library
     await page('#glossary', () => shown('.tm-row').length > 100, 'glossary');
@@ -166,7 +169,7 @@
     ok(true, 'lesson: a member grade is saved to the review schedule');
 
     // ---- today: due cards, tracks, saved
-    await page('#home', () => vis($('.anvil-role-hm-big')) && shown('.tp-row').length === 9, 'home');
+    await page('#home', () => vis($('.anvil-role-hm-big')) && shown('.tp-row').length === 11, 'home');
     ok(parseInt(txt($('.anvil-role-hm-big')), 10) > 0, 'today: cards from the finished lesson are waiting');
     ok(shown('.hm-saved .lr-row').some((r) => /Compounding/.test(txt(r))), 'today: the saved lesson is listed');
     ok(/1 day streak/.test(txt($('.anvil-role-hm-streak'))), 'today: a 1 day streak');

@@ -8,7 +8,7 @@ LEVELS = ["all", "Beginner", "Intermediate", "Advanced", "Pro"]
 
 
 class Learn(LearnTemplate):
-    """#learn (and #learn/search/<words>): the nine tracks as cards, a level filter, lesson search, and for members
+    """#learn (and #learn/search/<words>): the tracks as cards, a level filter, lesson search, and for members
     the lesson to continue with. Open to everyone."""
 
     def __init__(self, args=(), **properties):

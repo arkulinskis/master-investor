@@ -66,6 +66,23 @@ You estimate that Bramble Bakeries is worth about **50 per share**. The shares t
 The lesson: the margin of safety is what lets a wrong estimate still turn out acceptably.
 """,
             },
+            "example2": {"title": "Worked example: two businesses, two margins", "body": """
+You estimate two fictional companies are each worth about **50** a share.
+
+**Saltmarsh Utilities** has regulated prices and steady demand. Your range of reasonable values is narrow, 45 to 55, so you demand a **15%** margin:
+
+`maximum price = 50 x (1 - 0.15) = 42.50`
+
+**Glenrock Biotech** depends on one drug trial. Your range runs from 20 (the trial fails) to 90 (it succeeds), so you demand **40%**:
+
+`maximum price = 50 x (1 - 0.40) = 30.00`
+
+Now Mr Market moves. Over a year, Saltmarsh trades between 41 and 58 although nothing about the business changes. At 44 the margin is (50 - 44) / 50 = 12%: not enough. In a market-wide panic it touches 41: (50 - 41) / 50 = **18%**, which clears your 15% bar.
+
+Glenrock trades at 36, a margin of (50 - 36) / 50 = 28%. It looks cheaper than Saltmarsh at 41, yet it does not clear its own, wider bar.
+
+The required margin follows the width of your range, not the size of the discount alone.
+"""},
             "terms": [
                 ("Intrinsic value", "What a business is worth to an owner, based on the cash it is expected to produce over its life, adjusted for time and risk."),
                 ("Efficient market hypothesis", "The idea that market prices already reflect available information, so beating the market consistently is very hard."),
@@ -80,6 +97,8 @@ The lesson: the margin of safety is what lets a wrong estimate still turn out ac
                 ("Why demand a margin of safety at all if you have done careful work?", "Because intrinsic value is an estimate built on forecasts that can be wrong. Buying well below your estimate means that even a sizeable error or some bad luck can still leave you with a fair result."),
                 ("Should a stable utility and an unproven biotech need the same margin of safety?", "No. The less predictable the business, the wider your range of possible values, so the bigger the margin of safety you should demand."),
                 ("True or false: a share that has fallen 50% must now be cheap.", "False. A falling price says nothing by itself about value. The business may have got worse, or the old price may have been far too high; only a comparison with a value estimate tells you whether it is cheap."),
+                ("You value a stable business at 50 a share and demand a 15% margin of safety. What is the most you would pay?", "50 x (1 - 0.15) = 42.50. The margin is measured as a share of your value estimate, so a riskier business would need a bigger cut and a lower price."),
+                ("A share falls from 60 to 41 in a market panic while your value estimate stays at 50. What is the margin of safety now?", "(50 - 41) / 50 = 18%. Mr Market's gloom moved the price, not the business; the fall only matters if your estimate of value has changed."),
             ],
             "calc": None,
             "links": [],
@@ -358,6 +377,21 @@ Why it matters: in the Northwind Tools DCF, value per share was 34.85 at a 9% WA
 10% (terminal growth 2.5%). One point of WACC moved the value by about 16 to 21%.
 """,
             },
+            "example2": {"title": "Worked example: an industry beta instead of a noisy one", "body": """
+A regression of Larkspur Logistics' own share price on the market gave a beta of **1.2**, but with a wide error band. You use the industry instead.
+
+1. Peers' average beta with the effect of their debt removed (the **unlevered** beta) is **0.90**.
+2. Larkspur's market debt to equity is 200 / 800 = **0.25**, tax rate 25%. Add back its own debt with a common formula:
+
+`levered beta = unlevered beta x (1 + (1 - tax rate) x D/E)`
+
+`0.90 x (1 + 0.75 x 0.25) = 0.90 x 1.1875 = 1.07`
+
+3. Cost of equity: 4% + 1.07 x 5% = **9.3%** (against 10% with the regression beta).
+4. WACC: 0.80 x 9.34% + 0.20 x 4.5% = 7.47% + 0.90% = **8.4%** (against 8.9%).
+
+That gap of about half a point matters: in the Northwind Tools DCF, one point of WACC moved value by 16 to 21%, so half a point is worth roughly 8 to 10%. Neither beta is "true", which is why you show the value across a range of discount rates.
+"""},
             "terms": [
                 ("WACC", "Weighted average cost of capital: the blended return required by shareholders and lenders, weighted by market values."),
                 ("CAPM", "Capital asset pricing model: cost of equity = risk-free rate + beta x equity risk premium."),
@@ -375,6 +409,7 @@ Why it matters: in the Northwind Tools DCF, value per share was 34.85 at a 9% WA
                 ("Which risk-free rate should a DCF in euros use?", "A long-term euro government bond yield (for example a highly rated euro government bond), so that the currency and inflation built into the rate match the cash flows."),
                 ("Why does a one-point change in WACC move a DCF value so much?", "Most value sits in cash flows many years out, and the discount compounds each year. The terminal value is also driven by the gap between WACC and growth, so a small change in WACC changes it a lot."),
                 ("True or false: CAPM is proven to explain stock returns well.", "False. Empirical tests find beta explains returns less well than the theory predicts. CAPM is used because it is simple and consistent, not because it is precise."),
+                ("Market values: equity 900, debt 100. Cost of equity 9%, pre-tax cost of debt 5%, tax 25%. What is WACC?", "0.9 x 9% + 0.1 x 5% x (1 - 0.25) = 8.1% + 0.375% = about 8.5%. With little debt, WACC sits close to the cost of equity."),
             ],
             "calc": "dcf",
             "links": [
@@ -470,6 +505,8 @@ The market price looks more optimistic than this probability-weighted view.
                 ("What is the core idea of expectations investing?", "Returns come from expectations being revised, not from a company simply being good. A great company priced for perfection can still be a poor investment."),
                 ("Which inputs are usually fixed in a reverse DCF, and which one is solved for?", "The discount rate and terminal growth are fixed at sensible levels, and one driver, usually near-term free cash flow growth, is changed until the DCF value matches the market value."),
                 ("True or false: if your base case value is above the price, the stock is attractive.", "Not necessarily. If the bear case is severe and fairly likely, the probability-weighted value can still be below the price."),
+                ("Bear 25 (40% chance), base 45 (40%), bull 100 (20%). The price is 50. What is the probability-weighted value, and what does it suggest?", "0.4 x 25 + 0.4 x 45 + 0.2 x 100 = 10 + 18 + 20 = 48, a little below 50. The base case is below the price too, so the price leans on the bull case coming true."),
+                ("A reverse DCF says free cash flow must grow from 200m to about 460m in five years to justify the price. What yearly growth is that, and what do you research next?", "About 18% a year (1.18^5 is about 2.3). Next, check whether the company or any peer has grown that fast for that long and whether its market is big enough."),
             ],
             "calc": "dcf",
             "links": [],
@@ -539,6 +576,18 @@ Now each invests a further **100m** at the same return:
 - Dunmore adds 100 x (7% - 9%) = minus 2m a year: growth destroys value, even though profits rise by 7m.
 """,
             },
+            "example2": {"title": "Worked example: a buyback below and above value", "body": """
+Kestrel Payments (fictional): you estimate the operating business is worth **5,000m**. It also holds **200m** of spare cash and has **100m** shares.
+
+`value per share now = (5,000 + 200) / 100 = 52.00`
+
+Management will spend the 200m on buying back shares. What it pays decides who gains.
+
+1. **Buyback at 40** (below value): 200 / 40 = 5m shares retired. Value per remaining share = 5,000 / 95 = **52.63**, up 1.2%. The 5m sellers got 40 for something worth 52; the remaining owners gained the difference.
+2. **Buyback at 80** (above value): 200 / 80 = 2.5m shares retired. Value per remaining share = 5,000 / 97.5 = **51.28**, down 1.4%. Value moved from the owners who stayed to the ones who sold.
+
+In both cases earnings per share rise, because profit is spread over fewer shares, so EPS alone cannot tell a good buyback from a bad one. This is why a good capital allocator buys back when the shares are cheap, not when profits and the share price are at their highest.
+"""},
             "terms": [
                 ("Moat", "A lasting competitive advantage that protects a company's returns from competitors."),
                 ("Network effect", "When a product becomes more valuable to each user as more people use it."),
@@ -556,6 +605,7 @@ Now each invests a further **100m** at the same return:
                 ("What is efficient scale?", "A market only big enough for one or a few profitable players, such as a regional pipeline, so a new entrant would push returns below the cost of capital for everyone."),
                 ("What marks a good capital allocator?", "Reinvesting only where returns beat the cost of capital, not overpaying for acquisitions, and buying back shares when they are cheap rather than when profits are high."),
                 ("True or false: a famous brand is always a moat.", "False. A brand is a moat only if it lets the company charge more or sell more than rivals in a way that shows up as lasting high returns on capital."),
+                ("A business is worth 5,000 plus 200 of cash, with 100 shares. It spends the cash on buybacks at 40 or at 80 a share. What is each remaining share worth?", "Before: 5,200 / 100 = 52.00. At 40 it retires 5 shares: 5,000 / 95 = 52.63. At 80 it retires 2.5 shares: 5,000 / 97.5 = 51.28. Buybacks help only below value."),
             ],
             "calc": None,
             "links": [],

@@ -12,9 +12,13 @@ templates, a layout, custom components, RepeatingPanels). Look: white like a spr
 ## What it does
 
 **Learning (open to everyone, no account needed)**
-- **9 tracks, 55 lessons, 441 cards**, Beginner to Pro: Foundations, Reading a company, Valuing a company, Markets and
-  instruments, Macro and the economy, Portfolio and risk, Trading, The quant's world, Data and tools.
-- **Lessons** (`#lesson/<id>`): markdown text with formulas, a worked example with fictional numbers, key terms,
+- **11 tracks, 67 lessons, 603 cards, 100 worked examples**, Beginner to Pro: Foundations, Reading a company, Valuing a
+  company, Markets and instruments, Macro and the economy, Portfolio and risk, Investing in the real world (ETFs in depth,
+  tax-sheltered accounts in the US/Canada/UK as of November 2026, bond ladders and credit, REITs, crypto risks,
+  behavioural finance), Trading, The quant's world, Data and tools, Advanced deep dives (option Greeks, spreads and
+  implied volatility, earnings calls, stress tests, multiple testing and backtest overfitting, a capstone company case).
+  Expanded 2026-11-28: every lesson has 9 cards, and 33 lessons carry a second worked example.
+- **Lessons** (`#lesson/<id>`): markdown text with formulas, a worked example with fictional numbers (many lessons have a second one), key terms,
   a link to the matching calculator, "Go further" links, previous / next lesson, and **Share lesson** (the phone's
   share sheet, else the link is copied) pointing at the lesson's public page.
 - **Public lesson pages** (`/lessons`, `/lessons/<id>`, server_code/LessonPages.py): every lesson as plain HTML for
@@ -35,7 +39,7 @@ templates, a layout, custom components, RepeatingPanels). Look: white like a spr
   client_code/history_data.py), a start year, years, stock/bond split (rebalanced yearly) and amount; the chart stops
   at the low point and asks Hold or Move to cash, then reveals kept going vs T-bills after that year, the worst fall
   and the years to recover. Famous-fall presets and a random year.
-- **Library** (`#library/<sources|repos|books>`): 32 data sources, 31 GitHub repositories (checked to exist), 18
+- **Library** (`#library/<sources|repos|books>`): 38 data sources, 31 GitHub repositories (checked to exist), 18
   books; kind filter and search.
 - **Glossary** (`#glossary`): every key term (A to Z, no duplicates), each linked to its lesson.
 

@@ -7,7 +7,7 @@ description: Context, workflow and recipes for Master Investor (folder master-in
 
 **What it is:** a free learning app for investing, from first-time savers to working traders. Core loop: read a short
 lesson -> answer its cards in your head -> Reveal -> Got it / Not yet -> cards come back on a spaced-repetition schedule.
-Areas: Learn (9 tracks, 55 lessons, 441 cards), Practice (decks + placement check + Hype check), Calculators (8, incl.
+Areas: Learn (11 tracks, 67 lessons, 603 cards, 100 worked examples), Practice (decks + placement check + Hype check), Calculators (8, incl.
 the crash rehearsal), public lesson pages (/lessons), Library (data
 sources, GitHub repos, books), Glossary, Today (member dashboard). Everything but progress-saving works for guests.
 
@@ -131,6 +131,10 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   reviews; `Study._due_cards` skips unknown ids). Lesson ids are permanent (they're in URLs and progress rows).
   Bodies are markdown rendered by Anvil's RichText (`format="markdown"`, `enable_slots=False`); writers hard-wrap
   lines, so `Curriculum.unwrap()` joins them before sending (Anvil turns single newlines into `<br>`).
+  Optional `example2` = a second worked example (Lesson page box `example2_box`, public page second `.ex` section).
+  Card counts: 6..9 per lesson; since the 2026-11-28 expansion every lesson has 9, so new practice for an old lesson
+  means raising the cap in content_check or writing a new lesson. Date-sensitive facts (account limits in
+  `accounts-and-wrappers`) are marked "as of November 2026": refresh them each year (IRS, CRA, GOV.UK pages linked).
   After any content edit: `python -I tools/content_check.py` -> CONTENT OK.
 - **Library = data** in `server_code/lib_data.py` (SOURCES, REPOS, BOOKS). Repos were checked with the GitHub API on
   2026-11-14 (OpenBB now redirects to openbq-org/OpenBB, PyPortfolioOpt to PyPortfolio/PyPortfolioOpt;

@@ -51,6 +51,15 @@ Northwind Utilities is expected to pay a dividend of **4.00** next year, growing
 
 Nothing about the business changed: the same dividends are simply worth less today. A growth company with growth of 6% would fall further: 4.00 / 0.02 = 200 becomes 4.00 / 0.03 = 133.33, a **33%** drop. The closer the required return is to the growth rate, the more sensitive the price is to rates.
 """},
+            "example2": {"title": "Worked example: one rate hike, three households", "body": """
+The central bank raises its policy rate from **3.00%** to **3.50%**. Markets had expected the move for weeks.
+
+1. **Variable-rate mortgage** of 300,000, priced at the policy rate plus 2 points: the rate goes from 5.00% to 5.50%. Interest for a year (ignoring repayments): 300,000 x 5.00% = 15,000 before, 300,000 x 5.50% = 16,500 after, so **1,500 more a year**, about 125 a month.
+2. **Savings account** of 20,000: the bank lifts its rate only partly, from 2.00% to 2.30%. Interest goes from 400 to 460, **60 more a year**. Savings rates often follow more slowly and by less than loan rates.
+3. **New fixed-rate mortgage**: priced off longer bond yields, which had already risen when markets began expecting the hike. On the day itself the fixed rate does not change.
+
+The same decision lands at different times and in different sizes. And because it was expected, bond and stock prices barely moved on the day: the surprise, if any, would have been in what the statement said about the next meetings.
+"""},
             "terms": [
                 ("Policy rate", "The overnight interest rate a central bank sets to steer borrowing costs across the economy."),
                 ("Quantitative easing (QE)", "Large-scale central bank purchases of bonds that push long-term yields down and add money to the banking system."),
@@ -67,6 +76,7 @@ Nothing about the business changed: the same dividends are simply worth less tod
                 ("Why are growth companies usually more sensitive to rising rates than mature companies?", "More of their value comes from cash flows far in the future, and distant cash flows lose the most value when the discount rate rises, just as long bonds fall more than short ones."),
                 ("True or false: a rate cut is always good for stocks.", "False. Lower rates raise the value of future cash, but if the cut is a response to a weakening economy, falling profits can outweigh that and stocks can still fall."),
                 ("What is quantitative tightening?", "The reverse of QE: a central bank shrinks its bond holdings by letting bonds mature without replacing them or by selling them, which tends to push long yields up."),
+                ("A 250,000 variable-rate mortgage is priced at the policy rate plus 2 points. The policy rate rises by 0.25 points. Roughly how much more interest is that a year?", "250,000 x 0.25% = 625 a year more (about 52 a month), counting interest only. Variable loans follow the policy rate within weeks; fixed rates follow longer bond yields instead."),
             ],
             "calc": None,
             "links": [
@@ -131,6 +141,25 @@ There is no perfect inflation hedge, and results depend on whether inflation was
 - Real return: 1.06 / 1.03 - 1 = **2.91%** a year (the shortcut 6 - 3 = 3% is close)
 - Balance: 10,000 x 1.06^20 = 32,071, worth 32,071 / 1.806 = **17,757** in today's money
 """},
+            "example2": {"title": "Worked example: conventional or inflation-linked?", "body": """
+Fictional 10-year government bonds: a conventional bond yields **4.2%**; an inflation-linked bond yields **1.9%** real.
+
+Breakeven inflation, exactly: 1.042 / 1.019 - 1 = **2.26%** a year (the shortcut 4.2 - 1.9 = 2.3% is close).
+
+Now 10,000 in each, held for 10 years, under two outcomes.
+
+**Inflation averages 3%:**
+
+- Conventional: 10,000 x 1.042^10 = **15,090**
+- Linked: yearly nominal return 1.019 x 1.03 - 1 = 4.96%, so 10,000 x 1.0496^10 = about **16,220**
+
+**Inflation averages 1.5%:**
+
+- Conventional: still **15,090**
+- Linked: 1.019 x 1.015 - 1 = 3.43%, so 10,000 x 1.0343^10 = about **14,010**
+
+The linked bond wins when inflation beats the breakeven and loses when it falls short. Buying it is not "free protection": you swap a known nominal return for a known real one. Both bonds' prices still move along the way if yields change, so these results assume holding to maturity.
+"""},
             "terms": [
                 ("Consumer price index (CPI)", "The price of a fixed basket of household goods and services, tracked over time to measure inflation."),
                 ("Core inflation", "Inflation excluding food and energy prices, used to see the underlying trend."),
@@ -148,6 +177,7 @@ There is no perfect inflation hedge, and results depend on whether inflation was
                 ("What does an inflation-linked bond guarantee if held to maturity?", "A known real yield: its principal rises with an inflation index. Its market price can still fall before maturity if real yields rise."),
                 ("A 10-year government bond yields 4.2% and the 10-year inflation-linked bond yields 1.9%. What is breakeven inflation?", "About 4.2 - 1.9 = 2.3% a year: roughly the average inflation the market expects over the next 10 years."),
                 ("Your savings account pays 2% and inflation is 4%. Are you getting richer?", "No. Your balance grows, but its buying power falls by about 2% a year: 1.02 / 1.04 - 1 = -1.9%."),
+                ("A 10-year government bond yields 4.2% and the inflation-linked bond 1.9% real. If inflation averages 3%, which does better, and roughly by how much a year?", "The inflation-linked bond: about 1.019 x 1.03 - 1 = 4.96% a year against 4.2%. Inflation above the roughly 2.3% breakeven favours the linked bond; below it, the conventional bond wins."),
             ],
             "calc": "compound",
             "links": [
@@ -201,6 +231,17 @@ Fictional government yields: 3-month **5.0%**, 1-year **5.0%**, 2-year **4.5%**,
    - f = **4.0%**
 3. Reading: the market expects 1-year rates to fall about a percentage point over the next year, which usually means it expects central bank cuts. If there is a positive term premium, the expected fall is even larger.
 """},
+            "example2": {"title": "Worked example: from inverted to steep in one year", "body": """
+Start of the year (fictional): 2-year **4.5%**, 10-year **3.8%**. Spread 3.8 - 4.5 = **-70 basis points**: inverted.
+
+During the year the economy weakens and the central bank cuts. End of the year: 2-year **3.5%**, 10-year **4.0%**.
+
+1. New spread: 4.0 - 3.5 = **+50 basis points**. The curve moved by 50 - (-70) = **120 basis points**: it has un-inverted and steepened.
+2. 2-year bond, modified duration about 1.9: yield change -1.0 point, price change about -1.9 x -1.0 = **+1.9%**, plus about 4.5% of interest.
+3. 10-year bond, modified duration about 8.2: yield change +0.2 points, price change about -8.2 x 0.2 = **-1.6%**, plus about 3.8% of interest.
+
+Two lessons. First, cuts pull short yields down most; long yields depend on expected inflation and the term premium and can even rise. Second, this un-inversion is the stage at which, in past US cycles, recessions often began, which is why the inversion itself is a poor timing signal.
+"""},
             "terms": [
                 ("Yield curve", "A plot of government bond yields against their maturities at one point in time."),
                 ("Inverted yield curve", "A curve where short-term yields are above long-term yields, usually because markets expect rate cuts."),
@@ -216,6 +257,8 @@ Fictional government yields: 3-month **5.0%**, 1-year **5.0%**, 2-year **4.5%**,
                 ("True or false: a recession starts the moment the yield curve inverts.", "False. In past cycles recessions have often begun much later, frequently after the curve had steepened again as the central bank started cutting."),
                 ("The 1-year rate is 4% and the 2-year rate is 4.5%. Ignoring the term premium, what 1-year rate does the market expect a year from now?", "1.045^2 / 1.04 - 1 = 1.092025 / 1.04 - 1 = 5.0%. The market expects short rates to rise."),
                 ("Why might the yield curve's signal be weaker than it used to be?", "Central bank bond buying and shifts in the term premium can flatten or invert the curve for reasons that have little to do with recession expectations, and the historical sample of recessions is small."),
+                ("What is a basis point, and how many basis points are 0.35 percentage points?", "One basis point is 0.01 percentage point, so 0.35 percentage points is 35 basis points. Spreads and yield changes are usually quoted this way."),
+                ("The central bank cuts: the 2-year yield falls 1.0 point (modified duration 1.9) and the 10-year rises 0.2 points (modified duration 8.2). What happens to each bond's price?", "Roughly +1.9% for the 2-year (1.9 x 1.0) and -1.6% for the 10-year (8.2 x 0.2). A steepening curve can hurt long bonds even while short rates fall."),
             ],
             "calc": "bond",
             "links": [
@@ -277,6 +320,20 @@ Share prices follow expected profits. **Earnings revisions** are changes analyst
 - Analysts cut EPS to 4.00 and investors pay only 14 times: 4.00 x 14 = **56**
 - Fall: (56 - 80) / 80 = **-30%**, from a 20% cut in earnings
 """},
+            "example2": {"title": "Worked example: a cyclical's P/E through one cycle", "body": """
+Granite Machines (fictional) through a full cycle:
+
+1. **Peak:** EPS **8.00**, price **80**, P/E 80 / 8 = **10**. Screens call it cheap.
+2. **Recession:** orders fall, operating leverage bites, EPS drops to **3.00**. The price falls to **45**, so the P/E is 45 / 3 = **15**. Screens now call it expensive.
+3. **Recovery:** EPS climbs back to **6.00** and investors pay 15 times, so the price is 6 x 15 = **90**.
+
+Results:
+
+- Bought "cheap" at the peak: 80 to 45 is **-43.75%**, and even at 90 the gain is only 12.5% after the whole cycle.
+- Bought "expensive" in the recession: 45 to 90 is **+100%**.
+
+A better yardstick for cyclicals is price against average earnings over a whole cycle. If EPS averages about 5.50 across the cycle, 80 is 14.5 times normal earnings and 45 is about 8.2 times: the opposite of what the one-year P/E said.
+"""},
             "terms": [
                 ("Business cycle", "The recurring pattern of expansion, slowdown, recession and recovery in economic activity."),
                 ("Cyclical sector", "An industry whose sales and profits rise and fall strongly with the economy, such as cars or travel."),
@@ -294,6 +351,7 @@ Share prices follow expected profits. **Earnings revisions** are changes analyst
                 ("Why can a low P/E on a cyclical stock be a trap?", "At the top of the cycle earnings are at a peak, so the P/E looks cheap just before profits fall. Cyclicals often look most expensive on P/E near the bottom."),
                 ("True or false: a recession is officially two quarters of falling GDP everywhere.", "False. Two falling quarters is a common shortcut, but bodies such as the NBER in the US date recessions using a broad set of data, including jobs, income and output."),
                 ("Which sectors usually hold up better in a recession, and why?", "Defensive sectors such as food staples, utilities and basic health care, because people keep buying those goods and services even when money is tight."),
+                ("A cyclical earns peak EPS of 8 at a price of 80 (P/E 10). In the recession EPS falls to 3 and the price to 45. What is the P/E then, and which point was the better time to buy?", "45 / 3 = a P/E of 15, which looks dearer, yet buying at 45 before earnings recovered would have worked far better than buying at 80 on peak earnings. Cyclicals often look cheapest at the top."),
             ],
             "calc": None,
             "links": [
@@ -349,6 +407,16 @@ Fictional release: monthly core inflation. Previous **0.2%**, consensus **0.3%**
 
 Now suppose the same release had come in at 0.5% with a consensus of 0.6%. The level is identical, but the surprise is **-0.1**, so markets might rally on relief. The level is the same; the reaction depends on what was expected.
 """},
+            "example2": {"title": "Worked example: a jobs report that beats and disappoints", "body": """
+Fictional monthly jobs report. Consensus **180,000** jobs; actual **210,000**. Previous two months revised down by **40,000** and **30,000**. Unemployment rate 4.1% to **4.2%**. Monthly wage growth **0.2%** against a consensus of 0.3%.
+
+1. Headline surprise: 210,000 - 180,000 = **+30,000**.
+2. Revisions: -40,000 - 30,000 = **-70,000**.
+3. Net change against what markets believed: 30,000 - 70,000 = **-40,000**.
+4. Wages at an annual pace: 1.002^12 - 1 = **2.4%**, against 1.003^12 - 1 = 3.7% expected.
+
+Reading: the headline beat is outweighed by the revisions, unemployment ticked up, and wage pressure is softer. The first algorithmic reaction to the headline might push yields up for a few seconds; as people read the details, yields could reverse lower because the report makes rate cuts more likely. This is step 1 of the checklist in action: check the details, not just the headline.
+"""},
             "terms": [
                 ("Consensus forecast", "The median forecast of surveyed economists for a release, published before it comes out."),
                 ("Economic surprise", "The difference between a released figure and its consensus forecast."),
@@ -363,6 +431,8 @@ Now suppose the same release had come in at 0.5% with a consensus of 0.6%. The l
                 ("True or false: a strong jobs number always lifts the stock market.", "False. If it was expected, it may do nothing. If it is so strong that markets expect higher rates for longer, stocks can fall on good news."),
                 ("Why should you be careful reading too much into one month of data?", "Monthly figures are noisy and often revised. A trend needs several months of data pointing the same way."),
                 ("What is the consensus figure on an economic calendar?", "The median forecast of economists surveyed before the release, used as the benchmark for whether the actual number is a surprise."),
+                ("Payrolls beat the consensus by 30,000, but the previous two months are revised down by 70,000 in total. What is the net picture?", "30,000 - 70,000 = about 40,000 fewer jobs than markets believed before the release. Despite the headline beat, the report is weaker, which is why the revisions matter."),
+                ("Monthly wage growth comes in at 0.2% against a 0.3% consensus. What annual paces do they imply?", "1.002^12 - 1 = about 2.4% for the actual against 1.003^12 - 1 = about 3.7% for the consensus. A 0.1 point monthly miss is more than a point a year."),
             ],
             "calc": None,
             "links": [

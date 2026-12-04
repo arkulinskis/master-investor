@@ -130,7 +130,7 @@ assert bob["is_admin"] is False
 as_user(None)
 learn = call("get_learn")
 assert M["DemoData"].state() == "loaded", "demo learners load on the first visit"
-assert learn["totals"]["tracks"] == 9 and learn["totals"]["lessons"] >= 50 and learn["totals"]["cards"] >= 300, learn["totals"]
+assert learn["totals"]["tracks"] == 11 and learn["totals"]["lessons"] >= 67 and learn["totals"]["cards"] >= 600, learn["totals"]
 assert len(learn["samples"]) == 3 and all(c["q"] and c["a"] for c in learn["samples"])
 assert learn["next"] is None and all(t["done"] == 0 for t in learn["tracks"])
 ix = M["Curriculum"].index()
@@ -143,6 +143,10 @@ assert les["lesson"]["calc"] == "dcf" and les["cards"] and les["cards"][0]["id"]
 assert les["prev"]["id"] == "multiples" and les["next"]["id"] == "discount-rates"
 assert ok(call("get_lesson", ix["order"][0]))["prev"] is None and ok(call("get_lesson", ix["order"][-1]))["next"] is None
 bad(call("get_lesson", "../etc"))
+etf = ok(call("get_lesson", "etfs-index-investing"))["lesson"]
+assert etf["track"] == "practical" and etf["example"] and etf["example2"]["title"].startswith("Worked example"), "second worked example"
+assert ok(call("get_lesson", "dcf"))["lesson"]["example2"] is None, "lessons without example2 send None"
+assert ok(call("get_lesson", "capstone-case"))["lesson"]["track"] == "deepdives"
 hits = call("search_lessons", "discounted cash flow")["results"]
 assert hits and hits[0]["id"] in ("dcf", "reverse-dcf", "discount-rates"), [h["id"] for h in hits[:3]]
 assert call("search_lessons", "zzqqxx")["results"] == [] and call("search_lessons", " ")["results"] == []

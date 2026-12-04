@@ -12,6 +12,7 @@ A lesson is a dict:
     body      markdown (### subheadings, paragraphs, - lists, 1. lists, **bold**, *italic*, `formula`, > rule of thumb)
               no tables, no HTML tags, no links, no level-1/level-2 headings; 180..650 words
     example   {"title": str, "body": markdown} a worked example with real-looking numbers (or None)
+    example2  OPTIONAL: a second worked example, same shape (shown under the first one)
     terms     list of (term, definition) tuples, 3..7
     cards     list of (question, answer) tuples, 6..9: the hide-and-reveal self-test cards
     calc      None or one of CALCS (a calculator on the Tools page that fits the lesson)
@@ -103,6 +104,18 @@ def check_track(mod_name):
             else:
                 text_ok(w + " example title", ex["title"])
                 md_ok(w + " example", ex["body"])
+        if "example2" in L:
+            ex2 = L["example2"]
+            if not isinstance(ex2, dict) or set(ex2) != {"title", "body"}:
+                bad(w, "example2 must be {'title', 'body'} (or leave the key out)")
+            else:
+                text_ok(w + " example2 title", ex2["title"])
+                md_ok(w + " example2", ex2["body"])
+                if words(ex2["body"]) < 60:
+                    bad(w, "example2 is too short to be a worked example")
+        extra = set(L) - set(need) - {"example2"}
+        if extra:
+            bad(w, "unknown keys: %s" % sorted(extra))
         terms = L.get("terms", [])
         if not 3 <= len(terms) <= 7:
             bad(w, "%d terms (3..7)" % len(terms))
@@ -160,7 +173,8 @@ def main():
                     if isinstance(v, str):
                         text_ok("lib_data.%s %s" % (kind, it.get("name")), v)
             print("  lib_data.%-12s %2d items" % (kind, len(items)))
-    print("%d lessons, %d cards in %d tracks" % (total, total_cards, len(mods)))
+    n_ex = sum(1 for m in mods for L in importlib.import_module(m).TRACK.get("lessons", []) if L.get("example")) +         sum(1 for m in mods for L in importlib.import_module(m).TRACK.get("lessons", []) if L.get("example2"))
+    print("%d lessons, %d cards, %d worked examples in %d tracks" % (total, total_cards, n_ex, len(mods)))
     if problems:
         print("\n".join(["PROBLEMS:"] + problems))
         sys.exit(1)

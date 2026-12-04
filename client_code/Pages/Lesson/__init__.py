@@ -48,6 +48,11 @@ class Lesson(LessonTemplate):
         if ex:
             self.example_title.text = ex["title"]
             self.example_body.content = ex["body"].strip()
+        ex2 = L.get("example2")
+        self.example2_box.visible = bool(ex2)
+        if ex2:
+            self.example2_title.text = ex2["title"]
+            self.example2_body.content = ex2["body"].strip()
         self.calc_link.visible = bool(L.get("calc"))
         if L.get("calc"):
             state.set_attr(self.calc_link, "href", router.href("tools", L["calc"]))

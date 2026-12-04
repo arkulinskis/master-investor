@@ -50,6 +50,17 @@ You open the latest 10-K on EDGAR. The income statement shows revenue of 1,240 m
 
 The one-point gap matters: at a price of 15 times earnings, 93 million of profit implies a value of about 1,395 million, while 81 million implies about 1,215 million. Same company, 180 million apart, because of one line in a note.
 """},
+            "example2": {"title": "Worked example: the share count behind every per-share number", "body": """
+Northwind Tools trades at 30. A free site shows a market value of 1,500 million, which implies 50 million shares.
+
+You check the primary source. The cover page of the latest 10-K gives 54.2 million shares outstanding at a date after the year end, because the company issued shares to pay for an acquisition. The income statement shows 55.0 million diluted shares on average.
+
+1. Market value on the filing's count: 30 x 54.2 = **1,626 million**, not 1,500 million.
+2. Net income is 81 million. EPS on the site's count: 81 / 50 = 1.62. On diluted shares: 81 / 55.0 = **1.47**.
+3. P/E on the site's figures: 30 / 1.62 = 18.5. On the filing's: 30 / 1.47 = **20.4**.
+
+The business did not change, but the share count did, and every per-share figure built on the stale count looks about 10% cheaper than it is. Share counts, like profits, should come from the filing.
+"""},
             "terms": [
                 ("EDGAR", "The SEC's free online system where US-listed companies file their reports and where anyone can read them."),
                 ("10-K", "The audited annual report a US-listed company files with the SEC."),
@@ -66,6 +77,7 @@ The one-point gap matters: at a price of 15 times earnings, 93 million of profit
                 ("Why should you not rely on a free price site for serious backtests?", "Free data can have gaps, errors and unclear split or dividend adjustments, and the terms often forbid bulk downloading."),
                 ("A screener's margin differs from the 10-K. Which do you trust, and what do you check?", "Trust the 10-K, then read the notes to see what the screener changed, for example adding back one-off items."),
                 ("True or false: professional terminals contain secret information unavailable to the public.", "False. Their value is convenience, cleaning and breadth; the filings and most raw facts they use are public."),
+                ("A free site uses 50 million shares for a company at 30; the latest 10-K cover page shows 54.2 million. What is the market value on each count, and which do you use?", "30 x 50 million = 1,500 million on the site's count, 30 x 54.2 million = 1,626 million on the filing's. Use the filing: the site's share count is stale, so its market value and per-share figures are wrong by about 8%."),
             ],
             "calc": None,
             "links": [
@@ -123,6 +135,15 @@ Log returns: ln(1.02) = 0.0198, ln(0.98) = -0.0202, ln(1.02) = 0.0198. Sum = 0.0
 3-day rolling mean of price: (50.00 + 51.00 + 49.98) / 3 = 50.33, then (51.00 + 49.98 + 50.98) / 3 = 50.65.
 
 If the daily standard deviation is 1.2%, annual volatility is about 1.2% x 15.87 = **19.0%**.
+"""},
+            "example2": {"title": "Worked example: monthly returns and a polite download loop", "body": """
+Daily prices are resampled with `prices.resample("ME").last()`. The month-end closes come out as 100.00 (January), 104.00 (February) and 101.92 (March).
+
+1. Monthly simple returns: 104.00 / 100.00 - 1 = **4.00%**, then 101.92 / 104.00 - 1 = **-2.00%**.
+2. Two-month return by compounding: 1.04 x 0.98 - 1 = **1.92%**, which matches 101.92 / 100.00 - 1. Adding the two returns would wrongly give 2.00%.
+3. If the standard deviation of monthly returns over several years is 3.0%, annual volatility is about 3.0% x sqrt(12) = 3.0% x 3.46 = **10.4%**. Use sqrt(12) for months, sqrt(252) for trading days.
+
+Next, company facts for 500 companies from EDGAR, one request each. At the SEC's ceiling of 10 requests per second the loop needs at least 500 / 10 = **50 seconds**. A pause of 0.12 seconds between requests keeps you at about 8 per second, so the run takes about 60 seconds and stays safely under the limit.
 """},
             "terms": [
                 ("API", "A documented way for a program to request data from a server and receive a structured reply, often JSON."),
@@ -216,6 +237,7 @@ Dividend check: on the ex-date the price is 40 and the dividend 0.40. The adjust
                 ("Why might you use raw rather than adjusted prices for a rule like 'shares under 5'?", "Adjusted prices are rescaled, so old adjusted values were not the prices traders actually saw."),
                 ("Why is the ticker a poor identifier in historical data?", "Tickers change and get reused by other companies, so you can join the wrong histories. Use a permanent security identifier."),
                 ("True or false: if code runs without errors, the data is fine.", "False. Bias, restatements, bad ticks and misaligned calendars give wrong results silently."),
+                ("Seven surviving funds averaged 9% a year; three funds that closed averaged -6% while open. What is the equal-weighted average across all ten, and what does it show?", "(7 x 9% + 3 x -6%) / 10 = (63% - 18%) / 10 = 4.5%. Testing only the survivors overstates the typical result by 4.5 points a year: survivorship bias."),
             ],
             "calc": None,
             "links": [
@@ -272,6 +294,25 @@ Output: at a share price of 22.35, the forward P/E is 22.35 / 1.49 = **15.0**.
 
 Sanity check: Northwind's margin was 12% to 16% over the past five years, so 15% is near the top. At 12%: operating profit 63.6, net income 47.7, EPS 1.19, P/E 18.8. The memo should say the valuation depends on margins staying near their high.
 """},
+            "example2": {"title": "Worked example: a sensitivity table for Northwind Tools", "body": """
+Same model as before: revenue 500 million, tax 25%, 40 million shares, valued at 15 times earnings. Now vary growth (4%, 6%, 8%) and operating margin (12%, 15%).
+
+EPS = revenue x (1 + growth) x margin x (1 - 25%) / 40
+
+At a 12% margin:
+
+- 4%: 520 x 12% x 0.75 / 40 = 1.17, value 15 x 1.17 = **17.55**
+- 6%: 530 x 12% x 0.75 / 40 = 1.19, value **17.89**
+- 8%: 540 x 12% x 0.75 / 40 = 1.22, value **18.23**
+
+At a 15% margin:
+
+- 4%: 520 x 15% x 0.75 / 40 = 1.46, value **21.94**
+- 6%: 530 x 15% x 0.75 / 40 = 1.49, value **22.36**
+- 8%: 540 x 15% x 0.75 / 40 = 1.52, value **22.78**
+
+Reading it: doubling growth from 4% to 8% adds only about 0.7 to 0.8 a share. Three points of margin add about 4.5 a share. With the shares at 22.35, the price already assumes the high margin, so the memo's key risk is margins falling back toward 12%.
+"""},
             "terms": [
                 ("Investment checklist", "A fixed list of questions answered for every idea before deeper work, to catch weak ideas early."),
                 ("Hard-coded input", "A number typed directly into a cell rather than calculated, usually shown in blue."),
@@ -288,6 +329,7 @@ Sanity check: Northwind's margin was 12% to 16% over the past five years, so 15%
                 ("What should a one-page investment memo include?", "A short thesis, the key drivers, a valuation range, the main risks, and what evidence would prove you wrong."),
                 ("Why keep a decision log if you can see your returns?", "Returns mix skill and luck. The log shows whether your reasoning was right, so you can learn from good and bad decisions."),
                 ("What is the job of an investment checklist?", "To kill weak ideas cheaply before you spend hours modelling them, and to stop you skipping steps when excited."),
+                ("In a sensitivity table, growth from 4% to 8% moves value by under 1 a share, while margin from 12% to 15% moves it by about 4.5. What should the memo focus on?", "The margin: it is the driver that moves value most, so the memo should explain why margins can stay near the high end and what would push them down. Growth assumptions matter far less here."),
             ],
             "calc": "dcf",
             "links": [
@@ -345,6 +387,19 @@ The library reports 20.00%. The gap tells you fees are off by default. You turn 
 
 Next check: does it fill at the close of the signal day or the next open? If the signal uses today's close and the fill is also today's close, the test has a small look-ahead problem.
 """},
+            "example2": {"title": "Worked example: what the fill rule does to one strategy", "body": """
+A fictional rule buys when a stock closes above its 50-day average and sells when it closes below. You test one trade two ways.
+
+Signal days: buy signal at a close of 100.00, sell signal at a close of 110.00. The next mornings the stock opened at 101.20 and 109.40.
+
+1. **Same-close fill** (a common default): 110.00 / 100.00 - 1 = **10.0%**.
+2. **Next-open fill** (what you could really do once the close was known): 109.40 / 101.20 - 1 = **8.1%**.
+3. Gap: about 1.9 points on one trade.
+
+Now scale it. If the rule trades 20 times a year and the gap averages even 0.5 points per trade, the backtest overstates returns by about 20 x 0.5 = **10 points a year** before fees. A strategy showing 12% a year might really make about 2%.
+
+Lesson: read how the library fills orders, switch to next-bar fills when the signal uses the close, and only then look at the results.
+"""},
             "terms": [
                 ("Open source", "Software whose code is published under a licence that lets others read, use and usually change it."),
                 ("Backtesting engine", "Software that replays historical data and simulates the trades a strategy would have made."),
@@ -361,6 +416,7 @@ Next check: does it fill at the close of the signal day or the next open? If the
                 ("What is the quickest way to test a backtest library?", "Reproduce one tiny trade by hand, including fees and fill timing, and check the library matches."),
                 ("Which kinds of library would you use for portfolio optimisation and for performance reports?", "Optimisation: PyPortfolioOpt or Riskfolio-Lib. Reports: quantstats or pyfolio-reloaded."),
                 ("True or false: a backtest library's defaults are realistic.", "Often false. Defaults may skip costs and slippage or fill at prices you could not have traded at."),
+                ("A backtest fills at the signal day's close: buy at 100, sell at 110, a 10% gain. The next opens were 101.20 and 109.40. What is the realistic return?", "Filling at the next open: 109.40 / 101.20 - 1 = about 8.1%. The same-close fill used a price you could not trade at once the signal was known, so it overstated the gain by about 1.9 points."),
             ],
             "calc": None,
             "links": [
@@ -413,6 +469,19 @@ Over the past four quarters the panel's growth was above reported revenue growth
 
 Analysts expect 5.0%, so the data suggests a beat. Cautions: four quarters is a short history, the gap ranged from 1.0 to 2.0 points (so 6.0% to 7.0%), and if the panel recently added younger customers its mix may have shifted. The dataset costs 150,000 a year, so it only makes sense if the edge is worth more than that across the portfolio.
 """},
+            "example2": {"title": "Worked example: is the dataset worth paying for?", "body": """
+A vendor offers card-spending data for 150,000 a year. Cleaning and mapping it to companies takes an analyst about half their time, roughly 120,000 a year.
+
+`total cost = 150,000 + 120,000 = 270,000`
+
+The fund's backtest suggests the data adds 0.1 percentage points a year to returns on its retail holdings.
+
+1. Fund A has 400 million in retail stocks: 400,000,000 x 0.001 = **400,000** added, minus 270,000 = **130,000** a year ahead.
+2. Fund B has 100 million: 100,000,000 x 0.001 = 100,000 added, minus 270,000 = **170,000 a year behind**.
+3. Break-even size: 270,000 / 0.001 = **270 million**.
+
+Now add decay. If other funds buy the same data and the edge halves to 0.05 points within two years, Fund A gets 400,000,000 x 0.0005 = 200,000, which no longer covers 270,000. The short history behind the 0.1 point estimate is another reason to treat it as optimistic.
+"""},
             "terms": [
                 ("Alternative data", "Information about companies or the economy from sources other than filings, prices and official statistics."),
                 ("Nowcasting", "Estimating a figure, such as quarterly sales or GDP, before it is officially published."),
@@ -429,6 +498,7 @@ Analysts expect 5.0%, so the data suggests a beat. Cautions: four quarters is a 
                 ("True or false: data bought from a vendor can never be MNPI.", "False. If it came from someone breaching a duty, such as a leaking employee, it can still be MNPI, so check where it came from."),
                 ("Why can scraping a public website still be a problem?", "It can breach the site's terms of service, copyright or privacy laws such as the GDPR, even if anyone can view the page."),
                 ("Why does an alternative data edge tend to shrink over time?", "As more funds buy the same data, its information gets priced in earlier, leaving less to gain."),
+                ("A dataset costs 150,000 a year plus 120,000 of staff time to clean, and is expected to add 0.1 percentage points a year to returns. What portfolio size breaks even?", "Total cost 270,000 / 0.001 = 270 million. Below that the data costs more than it adds; above it, it may pay, as long as the edge does not decay as other funds buy it."),
             ],
             "calc": None,
             "links": [],
