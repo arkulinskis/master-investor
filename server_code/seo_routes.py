@@ -162,7 +162,7 @@ SEO = {
   "/lessons/backtest-overfitting",
   "/lessons/capstone-case"
  ],
- "site": "https://master-investor.anvil.app",
+ "site": "https://masterinvestor.yourupskill.com",
  "updated": "2026-11-28",
  "icon": "icon-512.png",
  "colors": {

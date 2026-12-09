@@ -6,7 +6,7 @@
 around them with an offset instead of whole files.
 
 **What it is:** Free investing lessons from beginner to quant: valuing companies, DCF, data sources, risk, trading and backtesting, with reveal-the-answer cards and calculators.
-**Live:** https://master-investor.anvil.app · **Repo:** github.com/arkulinskis/master-investor · **Layout:** native Anvil Forms · **Deploy:** master
+**Live:** https://masterinvestor.yourupskill.com · **Repo:** github.com/arkulinskis/master-investor · **Layout:** native Anvil Forms · **Deploy:** master
 **Guide** (workflow, design rules, product knowledge): `.claude/skills/masterinvestor/SKILL.md`
 
 ## How to change it
