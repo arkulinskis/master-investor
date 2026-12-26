@@ -88,6 +88,7 @@
 .anvil-role-ndmi-fund-name { font: 600 1.35rem/1.25 var(--font-display) !important; }
 .anvil-role-ndmi-fund-rows .ndmi-drow { grid-template-columns: 1.4em minmax(0, 1fr) minmax(0, 1.15fr); padding-block: 9px; }
 .anvil-role-ndmi-fund-rows .anvil-role-ndmi-ds { color: var(--c-ink); }
+.anvil-role-ndmi-ds .anvil-label-text { text-align: right !important; }
 .ndmi-weeks { margin: 18px 0 30px; }
 @media (min-width: 760px) { .ndmi-weeks .anvil-role-ndmi-list > div { grid-template-columns: repeat(3, 1fr); column-gap: 28px; } }
 
@@ -241,3 +242,6 @@
 .lifetime-offer .ui-stack .anvil-label-text { display: inline-block; padding: 3px 0; }
 .ndmi-billbox .sh-row > :nth-child(2) .anvil-label-text { text-align: left !important; }
 .ndmi-cap { margin-top: 10px !important; }
+.ndmi-page > .ndmi-col { margin-top: 30px; }
+.ndmi-q .anvil-role-ndmi-opts { margin: 12px 0 20px !important; }
+.ndmi-q .ndmi-found { margin-bottom: 18px; }

@@ -13,7 +13,7 @@ SHEET = {
         ("ongoing", "What it costs", "Ongoing charge", "0.22% a year"),
         ("trading", "What it costs", "Transaction costs", "0.06% a year"),
         ("risk", "How it behaves", "Risk level", "5 out of 7"),
-        ("perf", "How it behaves", "Five years, per year", "Fund 9.1%   Index 9.4%"),
+        ("perf", "How it behaves", "Five years, per year", "Fund 9.1%, index 9.4%"),
         ("since", "How it behaves", "Since launch (March 2009), per year", "Fund 12.6%"),
         ("top", "What is inside", "Ten largest holdings", "26.4% of the fund"),
         ("country", "What is inside", "United States", "70.8%"),
