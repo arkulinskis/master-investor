@@ -1,0 +1,47 @@
+<div class="cx">
+  <p class="cx-intro">Two funds with the same return before costs and different yearly fees. Guess first, then see where the money goes.</p>
+  <div class="cx-grid">
+    <div class="cx-inputs">
+      <div class="cx-pair">
+        <label class="ui-field cx-field"><span>Starting amount</span><anvil-component type="TextBox" name="start_box" prop:text="10000" prop:role='["cx-num"]'></anvil-component></label>
+        <label class="ui-field cx-field"><span>Added each month</span><anvil-component type="TextBox" name="monthly_box" prop:text="250" prop:role='["cx-num"]'></anvil-component></label>
+      </div>
+      <div class="cx-pair">
+        <label class="ui-field cx-field"><span>Return before fees, %</span><anvil-component type="TextBox" name="rate_box" prop:text="6" prop:role='["cx-num"]'></anvil-component></label>
+        <label class="ui-field cx-field"><span>Years</span><anvil-component type="TextBox" name="years_box" prop:text="30" prop:role='["cx-num"]'></anvil-component></label>
+      </div>
+      <div class="cx-pair">
+        <label class="ui-field cx-field"><span>Fee of fund A, %</span><anvil-component type="TextBox" name="a_box" prop:text="0.1" prop:role='["cx-num"]'></anvil-component></label>
+        <label class="ui-field cx-field"><span>Fee of fund B, %</span><anvil-component type="TextBox" name="b_box" prop:text="1.5" prop:role='["cx-num"]'></anvil-component></label>
+      </div>
+      <p class="ui-hint">Example fees, not real funds. The same return for both is an assumption: it isolates the fee.</p>
+    </div>
+    <div class="cx-out">
+      <anvil-component type="Label" name="msg" prop:role='["msg-error"]' prop:visible="false"></anvil-component>
+      <div class="cr-ask" anvil:name="ask_box">
+        <anvil-component type="Label" name="ask_text" prop:role='["cr-ask-text"]'></anvil-component>
+        <div class="ndmi-guess">
+          <label class="ui-field cx-field"><span>Your guess, %</span><anvil-component type="TextBox" name="guess_box" prop:role='["cx-num"]' prop:type="number"></anvil-component></label>
+          <anvil-component type="Button" name="show_button" prop:text="Show me" prop:role='["btn", "btn-primary", "ic-eye"]'></anvil-component>
+        </div>
+      </div>
+      <div anvil:name="told_box" class="ndmi-told">
+        <anvil-component type="Label" name="told" prop:role='["cr-told-text"]'></anvil-component>
+        <div class="ndmi-hundreds">
+          <figure><figcaption anvil:dom-node="cap_a"></figcaption><div class="ndmi-hundred" anvil:dom-node="grid_a"></div></figure>
+          <figure><figcaption anvil:dom-node="cap_b"></figcaption><div class="ndmi-hundred" anvil:dom-node="grid_b"></div></figure>
+        </div>
+        <p class="ndmi-legend"><span><i class="p"></i>you paid in</span><span><i class="k"></i>growth you keep</span><span><i class="f"></i>gone to the fee</span></p>
+        <p class="ui-hint">Each picture has 100 squares: all you would have with no fee at all.</p>
+        <div class="mi-sheet cx-sheet">
+          <anvil-component type="RepeatingPanel" name="out_panel" prop:item_template="Master_Investor.Items.SheetRow" prop:role='["sheet-rows"]'></anvil-component>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cx-chart" anvil:name="chart_box">
+    <anvil-component type="Label" name="chart_title" prop:text="Value by year" prop:role='["cx-chart-title"]'></anvil-component>
+    <anvil-component type="Master_Investor.Components.LineChart" name="chart"></anvil-component>
+  </div>
+  <p class="cr-fine small muted">Every month: value x (1 + return)<sup>1/12</sup> x (1 - fee)<sup>1/12</sup>, plus the monthly amount. The fee comes off the whole balance, the usual way a fund charges it. "Gone to the fee" is what you would have with no fee minus what you have: the charges and the growth they would have earned. No taxes, no inflation, no trading costs. Real returns are uneven.</p>
+</div>

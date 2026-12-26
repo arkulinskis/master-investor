@@ -359,7 +359,7 @@ The 0.95% fee gap looks tiny in any one year (95 on a 10,000 balance), but it is
                 ("A fund charges 0.75% a year and you hold 40,000 in it. Roughly what does it cost this year?", "40,000 x 0.0075 = 300. The fee comes out of the balance every year, so it also loses the growth that money would have earned."),
                 ("An active fund charges 1% and an index fund 0.05%. What must the active manager do just to match the index fund?", "Beat the market by more than 0.95% a year, every year, after trading costs. Since the average active dollar earns the market return before costs, most do not manage it."),
             ],
-            "calc": "compound",
+            "calc": "fees",
             "links": [
                 ("S&P Dow Jones Indices: SPIVA research", "https://www.spglobal.com/spdji/en/research-insights/spiva/"),
             ],

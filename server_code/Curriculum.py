@@ -9,7 +9,7 @@ from typing import Any
 import anvil.server
 
 from . import common as C
-from . import Study
+from . import Sim, Study
 from . import DemoData
 from . import lib_data
 from . import tr_foundations, tr_statements, tr_valuation, tr_instruments, tr_macro, tr_portfolio, tr_trading, tr_quant, tr_data
@@ -81,7 +81,7 @@ def get_learn():
     return {"tracks": tracks, "levels": LEVELS, "samples": samples,
             "totals": {"tracks": len(tracks), "lessons": len(ix["lessons"]), "cards": len(ix["cards"]),
                        "done": len(done), "terms": sum(len(L["terms"]) for L in ix["lessons"].values())},
-            "next": Study.next_lesson(me, done) if me else None}
+            "next": Study.next_lesson(me, done) if me else None, "walk": Sim.example()}
 
 
 @anvil.server.callable

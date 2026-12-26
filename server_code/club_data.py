@@ -6,7 +6,7 @@ Per week: `goal`, `read` (lesson ids), `agenda` [(minutes, what)] adding up to 6
 in lifetime access (Club.py keeps the text back). No tickers are suggested: the club brings its own examples."""
 DESK = "https://tickerdesk.arvioffice.com/"
 
-WEEKS = [
+WEEKS: list = [
     {"n": 1, "title": "What a price is", "goal": "Everybody can read a price chart and say what it does not show.",
      "read": ["what-investing-is", "risk-and-return"], "app": [("One chart a week", "#chart")],
      "agenda": [(10, "Round of names: one thing you believe about investing. Write the beliefs on the board, no debate."),

@@ -1,0 +1,51 @@
+<anvil-form layout="Master_Investor.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ndmi-page">
+      <p class="ndmi-up"><a href="#lab"><i class="ic ic-back"></i>Lab</a></p>
+      <anvil-component type="Label" name="title" prop:text="A six-week course for an investment club" prop:role='["page-title"]'></anvil-component>
+      <p class="ndmi-lead">One hour a week for a student club, a library group or six friends. Every week has a plan by the minute, exercises on live charts in <a href="https://tickerdesk.arvioffice.com" target="_blank" rel="noopener">Ticker Desk</a> (free), notes for whoever leads and a page to hand out.</p>
+      <nav class="ndmi-weeks" aria-label="Weeks"><anvil-component type="RepeatingPanel" name="weeks_panel" prop:item_template="Master_Investor.Items.DeckRow" prop:role='["ndmi-list"]'></anvil-component></nav>
+      <article class="ndmi-week">
+        <anvil-component type="Label" name="week_title" prop:role='["ndmi-q-text"]'></anvil-component>
+        <anvil-component type="Label" name="goal" prop:role='["ndmi-lead"]'></anvil-component>
+        <div class="ndmi-two">
+          <section>
+            <h2 class="ndmi-h">The hour</h2>
+            <anvil-component type="RepeatingPanel" name="agenda_panel" prop:item_template="Master_Investor.Items.TextRow" prop:role='["ndmi-list"]'></anvil-component>
+          </section>
+          <section>
+            <h2 class="ndmi-h">Read before</h2>
+            <anvil-component type="RepeatingPanel" name="read_panel" prop:item_template="Master_Investor.Items.DeckRow" prop:role='["ndmi-list"]'></anvil-component>
+            <h2 class="ndmi-h">On the big screen</h2>
+            <anvil-component type="RepeatingPanel" name="app_panel" prop:item_template="Master_Investor.Items.DeckRow" prop:role='["ndmi-list"]'></anvil-component>
+          </section>
+        </div>
+        <h2 class="ndmi-h">Exercises in Ticker Desk</h2>
+        <anvil-component type="RepeatingPanel" name="desk_panel" prop:item_template="Master_Investor.Items.DeckRow" prop:role='["ndmi-list"]'></anvil-component>
+        <div class="ndmi-limits"><b>The question for the room</b><anvil-component type="Label" name="question"></anvil-component></div>
+        <p><b>For next time.</b> <span anvil:dom-node="task"></span></p>
+        <section anvil:name="leader_box">
+          <h2 class="ndmi-h">Notes for whoever leads</h2>
+          <anvil-component type="RepeatingPanel" name="leader_panel" prop:item_template="Master_Investor.Items.TextRow" prop:role='["ndmi-list"]'></anvil-component>
+        </section>
+        <section anvil:name="handout_box" class="ndmi-handout">
+          <div class="ui-row between ndmi-noprint"><h2 class="ndmi-h">The handout</h2><anvil-component type="Button" name="print_button" prop:text="Print the handout" prop:role='["btn", "btn-sm", "ic-print"]'></anvil-component></div>
+          <div class="ndmi-print">
+            <anvil-component type="Label" name="handout_title" prop:role='["ndmi-print-h"]'></anvil-component>
+            <anvil-component type="RepeatingPanel" name="handout_panel" prop:item_template="Master_Investor.Items.TextRow" prop:role='["ndmi-lines"]'></anvil-component>
+            <p class="small">Education only, not advice. masterinvestor.yourupskill.com</p>
+          </div>
+        </section>
+        <div class="ndmi-locked" anvil:name="locked_box">
+          <anvil-component type="Label" name="locked_note"></anvil-component>
+          <anvil-component type="Button" name="offer_button" prop:text="See what's included" prop:role='["btn", "btn-primary"]'></anvil-component>
+        </div>
+      </article>
+      <section class="ndmi-top">
+        <h2 class="ndmi-h">Club rules worth agreeing on first</h2>
+        <anvil-component type="RepeatingPanel" name="rules_panel" prop:item_template="Master_Investor.Items.TextRow" prop:role='["ndmi-list"]'></anvil-component>
+      </section>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

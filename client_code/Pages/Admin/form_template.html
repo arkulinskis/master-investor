@@ -6,6 +6,7 @@
         <a href="#admin/overview" anvil:name="tab_overview"><i class="ic ic-grid"></i>Overview</a>
         <a href="#admin/feedback" anvil:name="tab_feedback"><i class="ic ic-inbox"></i>Feedback</a>
         <a href="#admin/users" anvil:name="tab_users"><i class="ic ic-users"></i>Users</a>
+        <a href="#admin/wording" anvil:name="tab_wording"><i class="ic ic-shield"></i>Wording</a>
         <a href="#admin/demo" anvil:name="tab_demo"><i class="ic ic-database"></i>Demo data</a>
       </nav>
 
@@ -21,6 +22,7 @@
           <h2 class="ad-top-h">Most finished lessons</h2>
           <anvil-component type="Label" name="top_list" prop:role='["ad-top-list"]'></anvil-component>
         </div>
+        <div class="ui-row ndmi-go"><anvil-component type="Button" name="sales_button" prop:text="Lifetime sales" prop:role='["btn", "ic-star"]'></anvil-component></div>
         <anvil-component type="Label" name="demo_line" prop:role='["fine-print", "ad-demo-line"]'></anvil-component>
       </div>
 
@@ -49,6 +51,21 @@
         </div>
         <div class="ad-table ad-users-head"><b>Name</b><b>Email</b><b>Joined</b><b>Admin</b><b>Active</b></div>
         <anvil-component type="RepeatingPanel" name="users_panel" prop:item_template="Master_Investor.Items.UserRow"></anvil-component>
+      </div>
+
+      <div anvil:name="wording_part">
+        <div class="ui-narrow ui-stack ndmi-flat">
+          <h2>Who reviewed the education-only wording?</h2>
+          <p class="muted">Fill this in only after a lawyer has really read the wording. The name and date then show under the education note on the practice pages. Empty means nothing shows.</p>
+          <label class="ui-field"><span>Name of the reviewer</span><anvil-component type="TextBox" name="rv_name"></anvil-component></label>
+          <label class="ui-field"><span>Role or firm <em>(optional)</em></span><anvil-component type="TextBox" name="rv_role"></anvil-component></label>
+          <label class="ui-field"><span>Date of the review, year-month-day</span><anvil-component type="TextBox" name="rv_date" prop:placeholder="2027-01-31"></anvil-component></label>
+          <div class="ui-row">
+            <anvil-component type="Button" name="rv_save_button" prop:text="Save" prop:role='["btn", "btn-primary"]'></anvil-component>
+            <anvil-component type="Button" name="rv_clear_button" prop:text="Clear" prop:role='["btn"]'></anvil-component>
+          </div>
+          <anvil-component type="Label" name="rv_status" prop:role='["fine-print"]'></anvil-component>
+        </div>
       </div>
 
       <div anvil:name="demo_part">

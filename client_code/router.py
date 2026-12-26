@@ -3,7 +3,7 @@
 Links in templates are plain <a href="#home">; code calls router.go("item", id).
 
     PAGES[name] = (who may open it, browser-tab title)   who: None = anyone, "guest" = signed out only, "user", "admin"
-    NAV = the main menu (header + phone tab bar, signed-in people): (page, label, icon). At most 4.
+    NAV = the main menu (header + phone tab bar): (page, label, icon). At most 4; everything to try out lives in the Lab.
 New page: add it to PAGES, to _form() and (if it belongs in the menu) to NAV.
 """
 import anvil
@@ -21,15 +21,27 @@ PAGES = {
     "lesson": (None, "Lesson"),
     "practice": (None, "Practice"),
     "tools": (None, "Calculators"),
+    "lab": (None, "Lab"),
+    "sim": (None, "Ten years, one decision a year"),
+    "backtests": (None, "Spot the bad backtest"),
+    "fund-page": (None, "Read a fund page"),
+    "chart": (None, "One chart a week"),
+    "myths": (None, "Beliefs, tested"),
+    "canada": (None, "TFSA, RRSP, FHSA"),
+    "club": (None, "Club course"),
+    "advisor": (None, "Questions for an adviser"),
+    "plan": (None, "My investing plan"),
     "library": (None, "Library"),
     "glossary": (None, "Glossary"),
     "profile": ("user", "Your profile"),
     "admin": ("admin", "Admin"),
 }
 # The header menu. Members also get "Today" (their dashboard) first. The phone tab bar shows the first 4 + You/Sign in.
-NAV = [("learn", "Learn", "book"), ("practice", "Practice", "cards"), ("tools", "Calculators", "calc"), ("library", "Library", "database")]
+NAV = [("learn", "Learn", "book"), ("practice", "Practice", "cards"), ("lab", "Lab", "flask"), ("library", "Library", "database")]
 MEMBER_NAV = [("home", "Today", "home")] + NAV
 APP_NAME = "Master Investor"
+# Pages that light up a menu entry of another page.
+UNDER = {"track": "learn", "lesson": "learn", "glossary": "learn", "tools": "lab", "sim": "lab", "backtests": "lab", "fund-page": "lab", "chart": "lab", "myths": "lab", "canada": "lab", "club": "lab", "advisor": "lab", "plan": "lab"}
 _r: dict = {"after": "", "listening": False}
 
 
@@ -59,6 +71,36 @@ def _form(name):
     if name == "tools":
         from .Pages.Tools import Tools
         return Tools
+    if name == "lab":
+        from .Pages.Lab import Lab
+        return Lab
+    if name == "sim":
+        from .Pages.Sim import Sim
+        return Sim
+    if name == "backtests":
+        from .Pages.Backtests import Backtests
+        return Backtests
+    if name == "fund-page":
+        from .Pages.FundPage import FundPage
+        return FundPage
+    if name == "chart":
+        from .Pages.Chart import Chart
+        return Chart
+    if name == "myths":
+        from .Pages.Myths import Myths
+        return Myths
+    if name == "canada":
+        from .Pages.Canada import Canada
+        return Canada
+    if name == "club":
+        from .Pages.Club import Club
+        return Club
+    if name == "advisor":
+        from .Pages.Advisor import Advisor
+        return Advisor
+    if name == "plan":
+        from .Pages.Plan import Plan
+        return Plan
     if name == "library":
         from .Pages.Library import Library
         return Library
@@ -138,6 +180,9 @@ def replace(name, *args):
 
 def after_sign_in():
     """Where to go once someone signs in: the page they were heading for, or home."""
+    from . import simstore
+    if simstore.flush():
+        state.toast("Your simulator run is saved to your account.", "ok")
     target = _r["after"]
     _r["after"] = ""
     if target and target != window.location.hash:

@@ -300,7 +300,7 @@ assert gh["sim"]["diff"] == end["diff"] and gh["chart"]["q"]
 assert call("get_sim")["runs"][0]["name"].startswith("2000")
 as_user(bob)
 bad(call("sim_delete", one))
-assert call("get_home")["sim"] is None
+assert call("get_home")["sim"]["example"]  # nobody's run yet: the made-up player
 as_user(ana)
 ok(call("sim_delete", one))
 as_user(None)

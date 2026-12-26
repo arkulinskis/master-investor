@@ -179,4 +179,4 @@ def _items():
     ]
 
 
-ITEMS = [dict({"sources": [DAM], "note": NOTE}, **x) for x in _items()]
+ITEMS: list = [dict({"sources": [DAM], "note": NOTE}, **x) for x in _items()]

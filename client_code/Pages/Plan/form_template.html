@@ -1,0 +1,30 @@
+<anvil-form layout="Master_Investor.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ndmi-page">
+      <p class="ndmi-up"><a href="#lab"><i class="ic ic-back"></i>Lab</a></p>
+      <div class="ndmi-print">
+        <anvil-component type="Label" name="title" prop:text="My investing plan" prop:role='["page-title"]'></anvil-component>
+        <p class="ndmi-lead ndmi-noprint">One page in your own words, written on a calm day and read on a bad one. Nothing is suggested: every answer is yours.</p>
+        <div class="ndmi-two">
+          <div><anvil-component type="RepeatingPanel" name="fields_panel" prop:item_template="Master_Investor.Items.PlanField" prop:role='["ndmi-plan-fields"]'></anvil-component></div>
+          <aside class="ndmi-side">
+            <h2 class="ndmi-h">What a bad day has looked like</h2>
+            <div class="ndmi-form">
+              <label class="ui-field cx-field"><span>Stocks in the plan, % (the rest in bonds)</span><anvil-component type="TextBox" name="mix_box" prop:text="60" prop:role='["cx-num"]'></anvil-component></label>
+              <label class="ui-field cx-field"><span>Amount</span><anvil-component type="TextBox" name="amount_box" prop:text="50000" prop:role='["cx-num"]'></anvil-component></label>
+            </div>
+            <div class="mi-sheet cx-sheet" anvil:name="fall_sheet"><anvil-component type="RepeatingPanel" name="fall_panel" prop:item_template="Master_Investor.Items.SheetRow" prop:role='["sheet-rows"]'></anvil-component></div>
+            <anvil-component type="Label" name="fall_note" prop:role='["fine-print"]'></anvil-component>
+          </aside>
+        </div>
+        <p class="ndmi-sign">Signed: ______________________ &nbsp; Date: ______________</p>
+      </div>
+      <div class="ui-row ndmi-noprint">
+        <anvil-component type="Button" name="print_button" prop:text="Print my plan" prop:role='["btn", "btn-primary", "ic-print"]'></anvil-component>
+        <anvil-component type="Button" name="clear_button" prop:text="Start over" prop:role='["btn", "btn-ghost"]'></anvil-component>
+        <span class="small muted">Kept in this browser only. We never see it.</span>
+      </div>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

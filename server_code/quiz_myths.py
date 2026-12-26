@@ -136,6 +136,6 @@ def _items():
     ]
 
 
-ITEMS = [{"id": m["id"], "q": m["claim"], "options": OPTIONS, "right": m["verdict"], "answer": m["found"], "why": m["why"],
+ITEMS: list = [{"id": m["id"], "q": m["claim"], "options": OPTIONS, "right": m["verdict"], "answer": m["found"], "why": m["why"],
           "limits": m["limits"], "sources": [s for s in (m["source"], m.get("source2")) if s],
           "after": m.get("chart"), "after_title": m.get("title", "")} for m in _items()]

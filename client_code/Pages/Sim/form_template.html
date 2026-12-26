@@ -1,0 +1,115 @@
+<anvil-form layout="Master_Investor.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ndmi-page ndmi-sim">
+      <p class="ndmi-up"><a href="#lab"><i class="ic ic-back"></i>Lab</a></p>
+
+      <div anvil:name="start_part">
+        <div class="ndmi-two">
+          <div>
+            <anvil-component type="Label" name="title" prop:text="Ten years, one decision a year" prop:role='["page-title"]'></anvil-component>
+            <p class="ndmi-lead">Live through a real decade of US markets without knowing which one. Each January you get the news, say how you feel, and act. At the end you see what each of your clicks cost against doing nothing.</p>
+            <h2 class="ndmi-h">Pick a decade</h2>
+            <anvil-component type="RepeatingPanel" name="eras_panel" prop:item_template="Master_Investor.Items.EraOpt" prop:role='["ndmi-eras"]'></anvil-component>
+            <h2 class="ndmi-h">Pick a plan to stick to</h2>
+            <div class="ndmi-plans" role="group" aria-label="Stocks in the plan">
+              <anvil-component type="Button" name="plan_100" prop:text="All stocks" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="plan_80" prop:text="80% stocks" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="plan_60" prop:text="60% stocks" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="plan_40" prop:text="40% stocks" prop:role='["seg"]'></anvil-component>
+            </div>
+            <p class="small muted">The rest sits in government bonds. You start with 10,000 and add 1,000 every January.</p>
+            <div class="ui-row ndmi-go">
+              <anvil-component type="Button" name="start_button" prop:text="Start year 1" prop:role='["btn", "btn-primary", "btn-lg", "ic-arrow"]'></anvil-component>
+              <anvil-component type="Button" name="resume_button" prop:text="Go on" prop:role='["btn", "btn-lg"]'></anvil-component>
+            </div>
+          </div>
+          <div class="ndmi-side">
+            <anvil-component type="Label" name="example_title" prop:role='["ndmi-h"]'></anvil-component>
+            <anvil-component type="Master_Investor.Components.LedgerWalk" name="example_walk"></anvil-component>
+          </div>
+        </div>
+        <div anvil:name="runs_box" class="ndmi-runs">
+          <h2 class="ndmi-h">Your runs</h2>
+          <anvil-component type="RepeatingPanel" name="runs_panel" prop:item_template="Master_Investor.Items.RunRow" prop:role='["ndmi-list"]'></anvil-component>
+        </div>
+      </div>
+
+      <div anvil:name="play_part">
+        <div class="ndmi-two ndmi-play">
+          <div>
+            <anvil-component type="Label" name="year_title" prop:role='["page-title"]'></anvil-component>
+            <anvil-component type="Label" name="last_line" prop:role='["ndmi-last"]'></anvil-component>
+            <div class="ndmi-paper">
+              <anvil-component type="RepeatingPanel" name="news_panel" prop:item_template="Master_Investor.Items.TextRow" prop:role='["ndmi-news"]'></anvil-component>
+              <anvil-component type="Label" name="voice" prop:role='["ndmi-voice"]'></anvil-component>
+            </div>
+            <h2 class="ndmi-h">How do you feel about your money?</h2>
+            <div class="ndmi-plans" role="group" aria-label="How you feel">
+              <anvil-component type="Button" name="mood_w" prop:text="Worried" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="mood_o" prop:text="Calm" prop:role='["seg"]'></anvil-component>
+              <anvil-component type="Button" name="mood_e" prop:text="Excited" prop:role='["seg"]'></anvil-component>
+            </div>
+            <h2 class="ndmi-h">What do you do this year?</h2>
+            <div class="ndmi-moves" role="group" aria-label="Your move">
+              <anvil-component type="Button" name="move_p" prop:text="Keep the plan" prop:role='["ndmi-opt-btn"]'></anvil-component>
+              <anvil-component type="Button" name="move_h" prop:text="Sell half the stocks" prop:role='["ndmi-opt-btn"]'></anvil-component>
+              <anvil-component type="Button" name="move_c" prop:text="Move everything to cash" prop:role='["ndmi-opt-btn"]'></anvil-component>
+              <anvil-component type="Button" name="move_s" prop:text="Go all in on stocks" prop:role='["ndmi-opt-btn"]'></anvil-component>
+            </div>
+            <p class="small muted">A move lasts one year. Next January you decide again.</p>
+          </div>
+          <div class="ndmi-side">
+            <anvil-component type="Master_Investor.Components.LedgerWalk" name="play_walk"></anvil-component>
+            <anvil-component type="Button" name="quit_button" prop:text="Leave this decade" prop:role='["btn", "btn-sm", "btn-ghost"]'></anvil-component>
+          </div>
+        </div>
+      </div>
+
+      <div anvil:name="end_part">
+        <anvil-component type="Label" name="end_name" prop:role='["ndmi-was"]'></anvil-component>
+        <anvil-component type="Label" name="end_title" prop:role='["page-title", "ndmi-bill"]'></anvil-component>
+        <anvil-component type="Label" name="end_sub" prop:role='["ndmi-lead"]'></anvil-component>
+        <anvil-component type="Master_Investor.Components.LedgerWalk" name="end_walk"></anvil-component>
+        <div class="ui-row ndmi-go">
+          <anvil-component type="Button" name="again_button" prop:text="Play this decade again" prop:role='["btn", "ic-refresh"]'></anvil-component>
+          <anvil-component type="Button" name="other_button" prop:text="Pick another decade" prop:role='["btn", "btn-primary"]'></anvil-component>
+          <a class="ui-btn" href="#plan">Write a plan for next time</a>
+        </div>
+        <div class="ui-note ndmi-keep" anvil:name="keep_box">
+          <span>This run is kept in this browser. With a free account it stays with your other runs.</span>
+          <a class="ui-btn sm primary" href="#auth/signup" anvil:on-dom:click="self.signup_click">Keep it</a>
+        </div>
+        <div class="ndmi-two ndmi-top">
+          <section>
+            <anvil-component type="Label" name="bill_title" prop:text="The bill, click by click" prop:role='["ndmi-h"]'></anvil-component>
+            <anvil-component type="Label" name="no_clicks" prop:text="You kept the plan all ten years, so there is nothing to bill."></anvil-component>
+            <div class="mi-sheet cx-sheet" anvil:name="bill_box">
+              <anvil-component type="RepeatingPanel" name="bill_panel" prop:item_template="Master_Investor.Items.SheetRow" prop:role='["sheet-rows"]'></anvil-component>
+            </div>
+            <p class="small muted">Each line compares your path with the same path where that year, and every later year, follows the plan. The lines add up to the whole difference.</p>
+          </section>
+          <section>
+            <h2 class="ndmi-h">Feelings against the market</h2>
+            <div class="mi-sheet cx-sheet">
+              <anvil-component type="RepeatingPanel" name="mood_panel" prop:item_template="Master_Investor.Items.SheetRow" prop:role='["sheet-rows"]'></anvil-component>
+            </div>
+            <p class="small muted">Ten years are far too few to prove a pattern. The research on how much people really lose to timing is mixed too: <a href="#lesson/behavioural-finance">the behavioural finance lesson</a> has it.</p>
+          </section>
+        </div>
+        <section class="ndmi-story">
+          <h2 class="ndmi-h">What came next</h2>
+          <anvil-component type="Label" name="after"></anvil-component>
+          <div class="mi-sheet cx-sheet ndmi-fine">
+            <anvil-component type="RepeatingPanel" name="facts_panel" prop:item_template="Master_Investor.Items.SheetRow" prop:role='["sheet-rows"]'></anvil-component>
+          </div>
+        </section>
+        <details class="ndmi-how"><summary>How it is worked out, and the sources</summary>
+          <p>Value at the end of a year = (value before + 1,000 saved, from year 2 on) x (1 + the return of your mix that year). The plan is put back to its split every January. "Cash" is 3-month Treasury bills. "Did nothing" is the same money on your plan all ten years.</p>
+          <p>US data by calendar year, dividends included. Fees, taxes and trading costs are left out, which flatters the busy path. Falls inside a year don't show. The news items are real and dated; the voices are invented. Another start date gives another bill, and a past decade says nothing about the next one.</p>
+          <anvil-component type="RepeatingPanel" name="sources_panel" prop:item_template="Master_Investor.Items.LinkRow" prop:role='["ndmi-sources"]'></anvil-component>
+        </details>
+      </div>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

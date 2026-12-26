@@ -1,0 +1,43 @@
+<anvil-form layout="Master_Investor.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ndmi-page">
+      <p class="ndmi-up"><a href="#lab"><i class="ic ic-back"></i>Lab</a></p>
+      <anvil-component type="Label" name="title" prop:text="Spot the bad backtest" prop:role='["page-title"]'></anvil-component>
+      <p class="ndmi-lead">Eight strategies that look good on paper. Most have a flaw, and it is really in the code you see. Find it, then compare with the honest version of the same test.</p>
+      <div class="ndmi-deck">
+        <nav aria-label="Cases"><anvil-component type="RepeatingPanel" name="cases_panel" prop:item_template="Master_Investor.Items.DeckRow" prop:role='["ndmi-list"]'></anvil-component></nav>
+        <div>
+          <div anvil:name="case_part">
+            <anvil-component type="Label" name="case_title" prop:role='["ndmi-q-text"]'></anvil-component>
+            <anvil-component type="Label" name="claim" prop:role='["ndmi-claim"]'></anvil-component>
+            <anvil-component type="Label" name="stats" prop:role='["ndmi-stats"]'></anvil-component>
+            <div class="ndmi-fig">
+              <anvil-component type="Label" name="chart_title" prop:role='["cx-chart-title"]'></anvil-component>
+              <anvil-component type="Master_Investor.Components.LineChart" name="chart"></anvil-component>
+            </div>
+            <h2 class="ndmi-h">The code that made this chart</h2>
+            <anvil-component type="Label" name="code" prop:role='["ndmi-code"]'></anvil-component>
+            <details class="ndmi-how" anvil:name="tools_box"><summary>Where the prices come from</summary><anvil-component type="Label" name="tools" prop:role='["ndmi-code"]'></anvil-component></details>
+            <h2 class="ndmi-h">What is wrong with it?</h2>
+            <anvil-component type="RepeatingPanel" name="options_panel" prop:item_template="Master_Investor.Items.OptionBtn" prop:role='["ndmi-opts", "ndmi-opts-2"]'></anvil-component>
+            <div class="ndmi-found" anvil:name="found_box">
+              <anvil-component type="Label" name="verdict" prop:role='["ndmi-verdict"]'></anvil-component>
+              <anvil-component type="Label" name="why"></anvil-component>
+              <anvil-component type="Label" name="fix"></anvil-component>
+              <anvil-component type="Label" name="good_title" prop:role='["ndmi-h"]'></anvil-component>
+              <anvil-component type="RepeatingPanel" name="good_panel" prop:item_template="Master_Investor.Items.TextRow" prop:role='["ndmi-code", "ndmi-code-lines"]'></anvil-component>
+              <div class="ndmi-limits"><b>Ask this of any backtest</b><anvil-component type="Label" name="ask"></anvil-component></div>
+              <anvil-component type="Button" name="next_button" prop:text="Next case" prop:role='["btn", "btn-primary", "ic-arrow"]'></anvil-component>
+            </div>
+          </div>
+          <div class="ndmi-locked" anvil:name="locked_part">
+            <h2>This case is part of lifetime access</h2>
+            <p>The first four cases are free, with all their code. Four more go after a tuned rule, forgotten costs, returns put together wrongly, and one test you should try to break.</p>
+            <anvil-component type="Button" name="offer_button" prop:text="See what's included" prop:role='["btn", "btn-primary"]'></anvil-component>
+          </div>
+        </div>
+      </div>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

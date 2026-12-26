@@ -1,0 +1,28 @@
+---
+custom_component: true
+properties: []
+toolbox_item:
+  title: Ledger walk
+  group: Master Investor
+help_text: |
+  Ten years of a portfolio as stacks of ledger sheets, yours beside the same money left alone, with a walker on top.
+  Drawn by theme/assets/mi-nd.js; the exact numbers of the chosen year are under it. Call show_run(state).
+---
+<div class="ndmi-walk">
+  <div class="ndmi-stage" anvil:dom-node="stage" role="img" aria-label="Ten years as two rows of stacked ledger sheets. The numbers are below."></div>
+  <div class="ndmi-read">
+    <div class="ndmi-read-year">
+      <anvil-component type="Button" name="back_button" prop:text="" prop:role='["btn", "btn-icon", "ic-back"]'></anvil-component>
+      <anvil-component type="Label" name="year_label" prop:role='["ndmi-year"]'></anvil-component>
+      <anvil-component type="Button" name="next_button" prop:text="" prop:role='["btn", "btn-icon", "ic-arrow"]'></anvil-component>
+      <anvil-component type="Button" name="walk_button" prop:text="Walk the years" prop:role='["btn", "btn-sm", "ndmi-walk-btn"]'></anvil-component>
+    </div>
+    <dl class="ndmi-nums">
+      <div><dt><i class="ndmi-key a"></i><anvil-component type="Label" name="me_key" prop:text="Your decisions"></anvil-component></dt><dd><anvil-component type="Label" name="me_label" prop:role='["ndmi-num"]'></anvil-component></dd></div>
+      <div><dt><i class="ndmi-key b"></i><span>Did nothing</span></dt><dd><anvil-component type="Label" name="still_label" prop:role='["ndmi-num"]'></anvil-component></dd></div>
+      <div><dt><i class="ndmi-key g"></i><span>Gap</span></dt><dd><anvil-component type="Label" name="gap_label" prop:role='["ndmi-num"]'></anvil-component></dd></div>
+    </dl>
+    <anvil-component type="Label" name="move_label" prop:role='["ndmi-move"]'></anvil-component>
+    <anvil-component type="Label" name="caption" prop:role='["fine-print"]'></anvil-component>
+  </div>
+</div>

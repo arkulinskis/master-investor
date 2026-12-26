@@ -283,7 +283,7 @@ def get_home():
              for r in app_tables.lesson_progress.search(tables.order_by("opened_at", ascending=False), user=me, saved=True)
              if r["lesson"] in ix["lessons"]]
     return {"streak": streak(me), "due": len(due), "fresh": len(fresh), "week": week, "tracks": tracks, "saved": saved[:12],
-            "next": next_lesson(me, done), "sim": Sim.last_run(me), "chart": Reveal.get_chart()["item"],
+            "next": next_lesson(me, done), "sim": Sim.last_run(me) or Sim.example(), "chart": Reveal.get_chart()["item"],
             "stats": {"lessons_done": len(done), "lessons": len(ix["lessons"]), "cards_seen": len(reviews),
                       "cards": len(ix["cards"]), "mastered": len([r for r in reviews if (r["box"] or 0) >= MASTERED]),
                       "reviews": sum(int(r["reviews"] or 0) for r in reviews)}}

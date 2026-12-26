@@ -1,0 +1,18 @@
+<anvil-form layout="Master_Investor.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ndmi-page">
+      <div class="ndmi-two ndmi-labtop">
+        <div>
+          <anvil-component type="Label" name="title" prop:text="The Lab" prop:role='["page-title"]'></anvil-component>
+          <p class="ndmi-lead">Decide first, then see. Nothing here needs an account.</p>
+          <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Master_Investor.Items.LabRow" prop:role='["ndmi-labrows"]'></anvil-component>
+        </div>
+        <aside class="ndmi-side ndmi-week-side">
+          <anvil-component type="Label" name="chart_head" prop:text="This week's chart" prop:role='["ndmi-h"]'></anvil-component>
+          <anvil-component type="Master_Investor.Components.CommitQ" name="q"></anvil-component>
+        </aside>
+      </div>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

@@ -1,0 +1,50 @@
+<anvil-form layout="Master_Investor.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ndmi-page">
+      <p class="ndmi-up"><a href="#lab"><i class="ic ic-back"></i>Lab</a></p>
+      <anvil-component type="Label" name="title" prop:text="TFSA, RRSP, FHSA" prop:role='["page-title"]'></anvil-component>
+      <p class="ndmi-lead">The three Canadian accounts side by side. These are Canadian federal rules in general. Most other lessons here use US examples.</p>
+      <anvil-component type="Label" name="checked" prop:role='["fine-print"]'></anvil-component>
+      <div class="ndmi-table" role="group" aria-label="Comparison of the three accounts">
+        <div class="ndmi-cells ndmi-cells-head"><b></b><b>TFSA</b><b>RRSP</b><b>FHSA</b></div>
+        <anvil-component type="RepeatingPanel" name="table_panel" prop:item_template="Master_Investor.Items.CellsRow" prop:role='["ndmi-table-rows"]'></anvil-component>
+      </div>
+
+      <section class="ndmi-two ndmi-top">
+        <div>
+          <h2 class="ndmi-h">TFSA room, step by step</h2>
+          <p>Add up the limits since you turned 18 (or since 2009), subtract what you put in, add back what you took out in earlier years.</p>
+          <div class="ndmi-form">
+            <label class="ui-field cx-field"><span>First year: the later of the year you turned 18 and the year you became resident</span>
+              <anvil-component type="TextBox" name="first_box" prop:text="2015" prop:role='["cx-num"]'></anvil-component></label>
+            <label class="ui-field cx-field"><span>Room for the year</span>
+              <anvil-component type="TextBox" name="year_box" prop:text="2027" prop:role='["cx-num"]'></anvil-component></label>
+            <label class="ui-field cx-field"><span>Everything put in so far</span>
+              <anvil-component type="TextBox" name="in_box" prop:text="30000" prop:role='["cx-num"]'></anvil-component></label>
+            <label class="ui-field cx-field"><span>Taken out before that year</span>
+              <anvil-component type="TextBox" name="out_box_in" prop:text="5000" prop:role='["cx-num"]'></anvil-component></label>
+          </div>
+          <anvil-component type="Button" name="room_button" prop:text="Work it out" prop:role='["btn", "btn-primary", "ic-calc"]'></anvil-component>
+        </div>
+        <div>
+          <div class="mi-sheet cx-sheet" anvil:name="room_sheet">
+            <anvil-component type="RepeatingPanel" name="room_panel" prop:item_template="Master_Investor.Items.SheetRow" prop:role='["sheet-rows"]'></anvil-component>
+          </div>
+          <anvil-component type="Label" name="room_note" prop:role='["fine-print"]'></anvil-component>
+          <p class="small muted">Example numbers until you type yours; nothing you type is stored. For someone resident in Canada the whole time. The CRA keeps the official number in My Account.</p>
+        </div>
+      </section>
+
+      <section class="ndmi-top">
+        <h2 class="ndmi-h">Try the rules</h2>
+        <div class="ndmi-col"><anvil-component type="Master_Investor.Components.CommitQ" name="q"></anvil-component></div>
+      </section>
+      <section class="ndmi-top">
+        <h2 class="ndmi-h">The official pages</h2>
+        <anvil-component type="RepeatingPanel" name="pages_panel" prop:item_template="Master_Investor.Items.LinkRow" prop:role='["ndmi-sources", "ndmi-sources-2"]'></anvil-component>
+        <p class="small">Accounts in other countries: <a href="#lesson/accounts-and-wrappers">accounts and wrappers</a>.</p>
+      </section>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

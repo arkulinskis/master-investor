@@ -2,12 +2,13 @@ from anvil import *
 
 from ._anvil_designer import AdminTemplate
 from ... import state
+from ...Components import EduNote
 
-TABS = ["overview", "feedback", "users", "demo"]
+TABS = ["overview", "feedback", "users", "wording", "demo"]
 
 
 class Admin(AdminTemplate):
-    """#admin/<tab>: overview numbers, the old feedback inbox, users (admin / active switches) and the demo data.
+    """#admin/<tab>: overview numbers, lifetime sales, the old feedback inbox, who reviewed the wording, users (admin / active switches) and the demo data.
     Each tab is its own address, so the browser's back button works."""
 
     def __init__(self, args=(), **properties):
@@ -15,9 +16,9 @@ class Admin(AdminTemplate):
         self.tab = args[0] if args and args[0] in TABS else "overview"
         self._filter = "new"
         parts = {"overview": self.overview_part, "feedback": self.feedback_part,
-                 "users": self.users_part, "demo": self.demo_part}
+                 "users": self.users_part, "wording": self.wording_part, "demo": self.demo_part}
         tabs = {"overview": self.tab_overview, "feedback": self.tab_feedback,
-                "users": self.tab_users, "demo": self.tab_demo}
+                "users": self.tab_users, "wording": self.tab_wording, "demo": self.tab_demo}
         for name in TABS:
             parts[name].visible = name == self.tab
             tabs[name].classes["on"] = name == self.tab
@@ -85,6 +86,31 @@ class Admin(AdminTemplate):
     @handle("search_button", "click")
     def search_button_click(self, **event_args):
         self._users(self.search_box.text)
+
+    # ---- who reviewed the education-only wording (empty until it happened)
+    def _wording(self):
+        d = state.call("admin_review")
+        self.rv_name.text, self.rv_role.text, self.rv_date.text = d["name"], d["role"], d["date"]
+        self.rv_status.text = "Shown on the practice pages." if d["shown"] else "Nothing is shown: no review is recorded."
+
+    def _save_review(self, name, role, date):
+        if state.call("admin_review_save", name, role, date):
+            EduNote.forget()
+            state.toast("Saved", "ok")
+            self._wording()
+
+    @handle("rv_save_button", "click")
+    def rv_save_button_click(self, **event_args):
+        self._save_review(self.rv_name.text, self.rv_role.text, self.rv_date.text)
+
+    @handle("rv_clear_button", "click")
+    def rv_clear_button_click(self, **event_args):
+        self._save_review("", "", "")
+
+    @handle("sales_button", "click")
+    def sales_button_click(self, **event_args):
+        from ...Dialogs.LifetimeSales import LifetimeSales
+        alert(LifetimeSales(), buttons=[], role="app-dialog", large=True)
 
     # ---- demo data
     def _demo(self):

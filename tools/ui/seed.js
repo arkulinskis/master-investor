@@ -36,6 +36,18 @@
     await sleep(300);
     rv.querySelector('.anvil-role-btn-primary button').click();
     await sleep(1500);
+    // one finished simulator run: ten years by real clicks (feeling, then move)
+    window.UI_READY = false; location.hash = '#sim';
+    const btn = (t) => $$('.ndmi-sim button').find((b) => vis(b) && b.textContent.trim() === t);
+    (await until(() => window.UI_READY && btn('Start year 1'), 'simulator')).click();
+    const MOVE = { p: 'Keep the plan', h: 'Sell half the stocks', c: 'Move everything to cash', s: 'Go all in on stocks' }, FEEL = { w: 'Worried', o: 'Calm', e: 'Excited' };
+    for (let y = 0; y < 10; y++) {
+      await until(() => $$('.ndmi-sim .anvil-role-page-title').some((l) => vis(l) && l.textContent.includes('year ' + (y + 1) + ' of')), 'year ' + (y + 1));
+      btn(FEEL['eowwwoooow'[y]]).click(); await sleep(150);
+      btn(MOVE['sppccppppc'[y]]).click();
+    }
+    await until(() => vis($('.anvil-role-ndmi-bill')), 'the bill');
+    await sleep(1500);
     window.UI_READY = false; location.hash = '#home';
     await until(() => window.UI_READY && location.hash === '#home', 'home again', 30000);
     window.SEED = { home: '#home' };

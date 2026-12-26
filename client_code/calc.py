@@ -4,6 +4,7 @@
     calc.money(v) / pct(v)   "12,345.68" / "7.2%"
     calc.rows([(label, value), ...], mark=i)   items for a RepeatingPanel of Items.SheetRow (2 cells; mark = highlighted row)
     calc.wire(form, boxes)   recalculate on every keystroke and Enter
+    calc.grow(...)           month by month growth after a yearly fee (Compound growth and the Fee microscope share it)
 """
 
 
@@ -28,6 +29,20 @@ def pct(v, dp=1):
     if v is None:
         return "-"
     return ("{:.%df}" % dp).format(v) + "%"
+
+
+def grow(start, monthly, rate, years, fee):
+    """[(year, value)] at every year end (and at the end). Each month: value x (1 + rate)^(1/12) x (1 - fee)^(1/12), then
+    the monthly amount goes in. The fee is taken from the whole balance; no taxes, no inflation."""
+    n = int(round(years * 12))
+    rm = (1 + rate / 100.0) ** (1 / 12.0)
+    fm = (1 - fee / 100.0) ** (1 / 12.0)
+    value, out = start, [[0, start]]
+    for m in range(1, n + 1):
+        value = value * rm * fm + monthly
+        if m % 12 == 0 or m == n:
+            out.append([m / 12.0, value])
+    return out
 
 
 def rows(pairs, mark=None, head=None):

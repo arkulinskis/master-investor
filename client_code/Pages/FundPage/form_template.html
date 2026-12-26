@@ -1,0 +1,23 @@
+<anvil-form layout="Master_Investor.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ndmi-page">
+      <p class="ndmi-up"><a href="#lab"><i class="ic ic-back"></i>Lab</a></p>
+      <anvil-component type="Label" name="title" prop:text="Read a fund page" prop:role='["page-title"]'></anvil-component>
+      <p class="ndmi-lead">Every fund publishes a page like this. Go through it line by line: say what the line means, then check.</p>
+      <div class="ndmi-deck ndmi-fund">
+        <div class="ndmi-sheet-side">
+          <anvil-component type="Label" name="fund_name" prop:role='["ndmi-fund-name"]'></anvil-component>
+          <anvil-component type="Label" name="fund_sub" prop:role='["fine-print"]'></anvil-component>
+          <anvil-component type="RepeatingPanel" name="rows_panel" prop:item_template="Master_Investor.Items.DeckRow" prop:role='["ndmi-list", "ndmi-fund-rows"]'></anvil-component>
+          <anvil-component type="Label" name="invented" prop:role='["fine-print"]'></anvil-component>
+        </div>
+        <div>
+          <anvil-component type="Master_Investor.Components.CommitQ" name="q"></anvil-component>
+          <anvil-component type="Label" name="score" prop:role='["fine-print"]'></anvil-component>
+          <p class="small">The lessons behind it: <a href="#lesson/funds-and-fees">funds and fees</a>. The two cost lines over thirty years: <a href="#tools/fees">the Fee microscope</a>.</p>
+        </div>
+      </div>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

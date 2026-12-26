@@ -193,3 +193,22 @@ def refocus(component, key, fallback=None):
         getattr(el, "focus")()
     elif fallback is not None:
         focus(fallback)
+
+
+def copy(text, done="Link copied"):
+    """Put text on the clipboard; if the browser refuses, show it so the person can copy it by hand."""
+    def _ok(*_):
+        toast(done, "ok")
+
+    def _no(*_):
+        from anvil import alert
+        alert(text, title="Copy this link", role="app-dialog")
+    clip = getattr(window.navigator, "clipboard", None)
+    if clip is None:
+        return _no()
+    getattr(clip, "writeText")(text).then(_ok, _no)
+
+
+def print_page():
+    """The browser's print dialog. Print styles in ndmi.css keep only .ndmi-print when a page has one."""
+    getattr(window, "print")()

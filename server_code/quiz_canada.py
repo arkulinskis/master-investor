@@ -39,7 +39,7 @@ ROWS = [
     ("Who and until when", "Resident of Canada, 18 or older (19 in some provinces to open one)", "Until December 31 of the year you turn 71", "First-time home buyer, 18 or 19 to 71, for at most about 15 years", ["tfsa_open", "rrsp", "fhsa_open", "fhsa_def"]),
 ]
 
-ITEMS = [
+ITEMS: list = [
     {"id": "tfsa-out", "q": "Tax year 2026. Someone with no TFSA room left takes out $3,000 in June and wants to put it back in September. What is the general rule?",
      "options": ["Fine, the room came back in June", "That is an over-contribution: the room comes back on January 1, 2027", "Fine, as long as it is the same account"], "right": 1,
      "answer": "The $3,000 of room comes back on January 1 of the next year. Putting it back earlier without other room is taxed at 1% a month on the excess.",

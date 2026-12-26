@@ -28,7 +28,7 @@ TOOLS = '''def make_prices(seed, days, drift, swing, pull=0.0):
     return p
 '''
 
-CASES = [
+CASES: list = [
     {"id": "average", "free": True, "title": "The trend follower", "flaw": 0, "unit": "days",
      "claim": "Own the share on days when it closes above its 100-day average, sit in cash on the others. Eight years of daily data.",
      "bad": '''p = make_prices(seed=11, days=2100, drift=0.0002, swing=0.011)
@@ -213,7 +213,7 @@ value = [p[t] / start * 100 for t in range(99, 2101)]   # for comparison: simply
      "fix": "Nothing to repair. What is missing is the comparison: simply holding the same share is the dashed line. One share and eight years also prove very little.",
      "ask": "Better than what? Every test needs the plain alternative beside it."},
 ]
-BY_ID = {c["id"]: c for c in CASES}
+BY_ID: dict = {c["id"]: c for c in CASES}
 PER_YEAR = {"days": 250, "months": 12, "years": 1}
 _done: dict = {}
 

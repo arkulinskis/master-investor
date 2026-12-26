@@ -24,7 +24,7 @@ SHEET = {
 
 _SRC = {"label": "Invented fact sheet. The arithmetic is on the page.", "url": ""}
 
-ITEMS = [
+ITEMS: list = [
     {"id": "objective", "q": "\"Aims to track the index before fees.\" If the index returns 8% next year, what is the realistic aim of this fund?",
      "options": ["8.0% or more", "A little under 8%", "Whatever the manager's skill adds"], "right": 1,
      "answer": "A little under 8%: the index minus the costs, plus or minus small tracking differences.",

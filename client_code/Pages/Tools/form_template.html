@@ -1,14 +1,16 @@
 <anvil-form layout="Master_Investor.Layouts.Shell">
   <anvil-block slot="content">
-    <div class="ui-wrap page-tools">
+    <div class="ui-wrap page-tools ndmi-page">
+      <p class="ndmi-up"><a href="#lab"><i class="ic ic-back"></i>Lab</a></p>
       <div class="ui-page-head">
         <div>
           <anvil-component type="Label" name="title" prop:text="Calculators" prop:role='["page-title"]'></anvil-component>
-          <p class="muted">Eight small spreadsheets for the maths in the lessons, including a crash rehearsal on real market history. Change any cell and the results update.</p>
+          <p class="muted">Nine small spreadsheets for the maths in the lessons. Change any cell and the results update.</p>
         </div>
       </div>
       <div class="tl-tabs" role="group" aria-label="Calculator">
         <anvil-component type="Button" name="t_compound" prop:text="Compound growth" prop:role='["seg"]'></anvil-component>
+        <anvil-component type="Button" name="t_fees" prop:text="Fee microscope" prop:role='["seg"]'></anvil-component>
         <anvil-component type="Button" name="t_dcf" prop:text="DCF value" prop:role='["seg"]'></anvil-component>
         <anvil-component type="Button" name="t_bond" prop:text="Bond price" prop:role='["seg"]'></anvil-component>
         <anvil-component type="Button" name="t_options" prop:text="Option payoff" prop:role='["seg"]'></anvil-component>
@@ -24,7 +26,11 @@
         </div>
         <anvil-component type="LinearPanel" name="holder"></anvil-component>
       </div>
-      <p class="small muted tl-note">Results are only as good as the numbers you put in. Education only, not financial advice.</p>
+      <div class="ui-row ndmi-share">
+        <anvil-component type="Button" name="link_button" prop:text="Copy a link with these numbers" prop:role='["btn", "btn-sm", "ic-link"]'></anvil-component>
+        <span class="small muted">Results are only as good as the numbers you put in.</span>
+      </div>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
     </div>
   </anvil-block>
 </anvil-form>

@@ -1,0 +1,16 @@
+<anvil-form layout="Master_Investor.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ndmi-page">
+      <p class="ndmi-up"><a href="#lab"><i class="ic ic-back"></i>Lab</a></p>
+      <anvil-component type="Label" name="title" prop:text="One chart a week" prop:role='["page-title"]'></anvil-component>
+      <anvil-component type="Label" name="when" prop:role='["ndmi-lead"]'></anvil-component>
+      <div class="ndmi-col"><anvil-component type="Master_Investor.Components.CommitQ" name="q"></anvil-component></div>
+      <div anvil:name="past_box" class="ndmi-runs">
+        <h2 class="ndmi-h">Earlier charts</h2>
+        <anvil-component type="RepeatingPanel" name="past_panel" prop:item_template="Master_Investor.Items.DeckRow" prop:role='["ndmi-list"]'></anvil-component>
+      </div>
+      <anvil-component type="Label" name="about" prop:role='["fine-print"]'></anvil-component>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

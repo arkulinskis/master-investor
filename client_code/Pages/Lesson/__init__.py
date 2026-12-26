@@ -5,7 +5,7 @@ from anvil.js import window
 from ._anvil_designer import LessonTemplate
 from ... import router, state
 
-CALC_NAMES = {"compound": "the compound growth calculator", "dcf": "the DCF calculator", "position": "the position size calculator",
+CALC_NAMES = {"compound": "the compound growth calculator", "fees": "the Fee microscope", "dcf": "the DCF calculator", "position": "the position size calculator",
               "kelly": "the Kelly calculator", "bond": "the bond calculator", "options": "the option payoff calculator",
               "sharpe": "the Sharpe and Sortino calculator", "crash": "the crash rehearsal (hold or sell, on real history)"}
 

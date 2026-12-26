@@ -1,0 +1,20 @@
+<anvil-form layout="Master_Investor.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ndmi-page">
+      <p class="ndmi-up"><a href="#lab"><i class="ic ic-back"></i>Lab</a></p>
+      <anvil-component type="Label" name="title" prop:text="Beliefs, tested" prop:role='["page-title"]'></anvil-component>
+      <p class="ndmi-lead">Things people say about money, each checked against data or a named study. Some hold up, some don't, and for some the evidence is honestly mixed.</p>
+      <div class="ndmi-deck">
+        <nav aria-label="Beliefs"><anvil-component type="RepeatingPanel" name="list_panel" prop:item_template="Master_Investor.Items.DeckRow" prop:role='["ndmi-list"]'></anvil-component></nav>
+        <div>
+          <anvil-component type="Master_Investor.Components.CommitQ" name="q"></anvil-component>
+          <div class="ui-row ndmi-share">
+            <anvil-component type="Button" name="share_button" prop:text="Copy a link that asks a friend first" prop:role='["btn", "btn-sm", "ic-link"]'></anvil-component>
+            <span class="small muted">The link opens the belief without its finding.</span>
+          </div>
+        </div>
+      </div>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>

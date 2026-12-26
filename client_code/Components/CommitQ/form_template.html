@@ -1,0 +1,36 @@
+---
+custom_component: true
+properties: []
+toolbox_item:
+  title: Commit first, then see
+  group: Master Investor
+help_text: |
+  One question from Reveal.py: the picture, the answers to pick from, and only after a pick (kept in this browser) the
+  finding with its reasons, limits, sources and second picture. Call show_question(q).
+---
+<div class="ndmi-q">
+  <anvil-component type="Label" name="count_label" prop:role='["fine-print"]' prop:visible="false"></anvil-component>
+  <anvil-component type="Label" name="question" prop:role='["ndmi-q-text"]'></anvil-component>
+  <div class="ndmi-fig" anvil:name="before_box">
+    <anvil-component type="Label" name="before_title" prop:role='["cx-chart-title"]'></anvil-component>
+    <anvil-component type="Master_Investor.Components.LineChart" name="before_chart"></anvil-component>
+    <anvil-component type="Label" name="note" prop:role='["fine-print"]'></anvil-component>
+  </div>
+  <anvil-component type="Label" name="ask" prop:text="Commit to an answer. The finding shows after that." prop:role='["ndmi-ask"]'></anvil-component>
+  <anvil-component type="RepeatingPanel" name="options_panel" prop:item_template="Master_Investor.Items.OptionBtn" prop:role='["ndmi-opts"]'></anvil-component>
+  <div class="ndmi-found" anvil:name="found_box">
+    <anvil-component type="Label" name="verdict" prop:role='["ndmi-verdict"]'></anvil-component>
+    <anvil-component type="Label" name="answer" prop:role='["ndmi-answer"]'></anvil-component>
+    <div class="ndmi-fig" anvil:name="after_box">
+      <anvil-component type="Label" name="after_title" prop:role='["cx-chart-title"]'></anvil-component>
+      <anvil-component type="Master_Investor.Components.LineChart" name="after_chart"></anvil-component>
+    </div>
+    <anvil-component type="Label" name="why"></anvil-component>
+    <div anvil:name="limits_box" class="ndmi-limits"><b>What this can't show</b><anvil-component type="Label" name="limits"></anvil-component></div>
+    <anvil-component type="RepeatingPanel" name="sources_panel" prop:item_template="Master_Investor.Items.LinkRow" prop:role='["ndmi-sources"]'></anvil-component>
+    <div class="ui-row ndmi-q-end">
+      <anvil-component type="Button" name="next_button" prop:text="Next question" prop:role='["btn", "btn-primary", "ic-arrow"]' prop:visible="false"></anvil-component>
+      <anvil-component type="Button" name="again_button" prop:text="Clear my answer" prop:role='["btn", "btn-ghost"]'></anvil-component>
+    </div>
+  </div>
+</div>

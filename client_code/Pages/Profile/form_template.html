@@ -11,7 +11,7 @@
       <div class="pf-grid">
         <div class="ui-card ui-stack">
           <h3>Your name</h3>
-          <label class="ui-field"><span>Shown to other people</span>
+          <label class="ui-field"><span>Only you and the admins see it</span>
             <anvil-component type="TextBox" name="name_box"></anvil-component>
           </label>
           <anvil-component type="Button" name="save_button" prop:text="Save" prop:role='["btn", "btn-primary"]'></anvil-component>
@@ -28,12 +28,13 @@
           <p class="muted small">We'll email you a link to choose a new one.</p>
           <anvil-component type="Button" name="reset_button" prop:text="Email me a reset link" prop:role='["btn", "ic-mail"]'></anvil-component>
           <h3 class="pf-pw">Study progress</h3>
-          <p class="muted small">Start over: forget every finished lesson, card review and streak. Your account stays.</p>
+          <p class="muted small">Start over: forget every finished lesson, card review, simulator run and streak. Your account stays.</p>
           <anvil-component type="Button" name="wipe_button" prop:text="Reset my progress" prop:role='["btn", "btn-danger", "ic-refresh"]'></anvil-component>
         </div>
       </div>
       <div class="ui-card pf-more">
         <div class="pf-links">
+          <button type="button" anvil:name="lifetime_link" anvil:on-dom:click="self.lifetime_click"><i class="ic ic-star"></i>Lifetime access</button>
           <a href="#admin" anvil:name="admin_link"><i class="ic ic-shield"></i>Admin</a>
           <button type="button" anvil:on-dom:click="self.feedback_click"><i class="ic ic-chat"></i>Submit feedback</button>
           <button type="button" data-lk-open="overview"><i class="ic ic-lock"></i>Privacy &amp; Terms, and your data</button>

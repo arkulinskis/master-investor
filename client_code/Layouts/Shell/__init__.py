@@ -5,7 +5,7 @@ import anvil.js
 from anvil.js import window
 
 from ._anvil_designer import ShellTemplate
-from ... import auth, router, state
+from ... import auth, lifetime, router, state
 
 THEMES = ["auto", "light", "dark"]
 
@@ -33,7 +33,7 @@ class Shell(ShellTemplate):
         self.tabbar.visible = page != "auth"
         self.menu.visible = False
         state.set_attr(self.brand, "href", "#home" if me else "#landing")
-        here = "learn" if page in ("track", "lesson", "glossary") else page
+        here = router.UNDER.get(page, page)
         self.nav_panel.items = [{"page": p, "label": label, "icon": icon, "on": p == here} for p, label, icon in router.nav()]
         self.tab_panel.items = [{"page": p, "label": label, "icon": icon, "on": p == here} for p, label, icon in router.tabs()]
         self.tab_profile.classes["on"] = page in ("profile", "auth")
@@ -44,6 +44,7 @@ class Shell(ShellTemplate):
             self.menu_name.text = me.get("name") or ""
             self.menu_email.text = me.get("email") or ""
             self.admin_link.visible = bool(me.get("is_admin"))
+            self.lifetime_link.visible = lifetime.gate_on()
         self._show_theme()
 
     # ---- account menu
@@ -78,6 +79,10 @@ class Shell(ShellTemplate):
         t = state.theme()
         for name, el in zip(THEMES, [self.theme_auto, self.theme_light, self.theme_dark]):
             el.classes["on"] = name == t
+
+    def lifetime_click(self, event):
+        self.menu.visible = False
+        lifetime.offer()
 
     def feedback_click(self, event):
         self.menu.visible = False

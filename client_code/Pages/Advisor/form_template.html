@@ -1,0 +1,22 @@
+<anvil-form layout="Master_Investor.Layouts.Shell">
+  <anvil-block slot="content">
+    <div class="ui-wrap ndmi-page">
+      <p class="ndmi-up"><a href="#lab"><i class="ic ic-back"></i>Lab</a></p>
+      <div class="ndmi-print">
+        <anvil-component type="Label" name="title" prop:text="Questions for a first meeting with an adviser" prop:role='["page-title"]'></anvil-component>
+        <p class="ndmi-lead">Tick the ones that matter to you, print the list, and write down what you hear. A good adviser is glad to get these.</p>
+        <div class="ui-row ndmi-noprint">
+          <anvil-component type="Button" name="print_button" prop:text="Print my list" prop:role='["btn", "btn-primary", "ic-print"]'></anvil-component>
+          <anvil-component type="Button" name="clear_button" prop:text="Start over" prop:role='["btn", "btn-ghost"]'></anvil-component>
+          <anvil-component type="Label" name="count" prop:role='["fine-print"]'></anvil-component>
+        </div>
+        <anvil-component type="RepeatingPanel" name="asks_panel" prop:item_template="Master_Investor.Items.AskRow" prop:role='["ndmi-asks"]'></anvil-component>
+        <h2 class="ndmi-h">Look them up first</h2>
+        <anvil-component type="RepeatingPanel" name="registers_panel" prop:item_template="Master_Investor.Items.LinkRow" prop:role='["ndmi-sources"]'></anvil-component>
+        <p class="small muted">Being on a register means someone is supervised. It says nothing about how good or how cheap they are. Other countries have registers too: ask your regulator.</p>
+      </div>
+      <p class="small muted ndmi-noprint">Ticks and notes stay in this browser. We never see them.</p>
+      <anvil-component type="Master_Investor.Components.EduNote" name="edu"></anvil-component>
+    </div>
+  </anvil-block>
+</anvil-form>
