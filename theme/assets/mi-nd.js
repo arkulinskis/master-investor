@@ -159,3 +159,7 @@
   }
   window.MIWalk = { mount: mount };
 })();
+
+/* Paper is white: print in the light colours whatever the screen shows, then go back. */
+window.addEventListener('beforeprint', function () { if (window.UI) UI.applyTheme('light'); });
+window.addEventListener('afterprint', function () { if (window.UI) UI.applyTheme(UI.theme()); });

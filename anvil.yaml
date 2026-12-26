@@ -508,10 +508,10 @@ native_deps:
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="cumg2kz" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=b389cdb57a">
     <link rel="stylesheet" href="_/theme/app.css?v=95deb3b43e">
-    <link rel="stylesheet" href="_/theme/ndmi.css?v=24c5c3baa2">
+    <link rel="stylesheet" href="_/theme/ndmi.css?v=758c3dad0c">
     <script src="_/theme/app-kit.js?v=8e1e91a7ee"></script>
     <script src="_/theme/mi-chart.js?v=f34d7ea914"></script>
-    <script defer src="_/theme/mi-nd.js?v=8d801dda94"></script>
+    <script defer src="_/theme/mi-nd.js?v=2a89b73603"></script>
 package_name: Master_Investor
 runtime_options:
   client_version: '3'

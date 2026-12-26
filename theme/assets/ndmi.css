@@ -223,10 +223,12 @@
 @media print {
   .ui-header, .ui-footer, .ui-tabbar, .ndmi-noprint, .ndmi-edu, .ndmi-up { display: none !important; }
   .ndmi-page:has(.ndmi-print) > :not(:has(.ndmi-print)):not(.ndmi-print) { display: none !important; }
-  .ndmi-week > :not(.ndmi-handout) { display: none !important; }
+  .ndmi-week > :not(.ndmi-handout):not(:has(.ndmi-handout)) { display: none !important; }
   .ndmi-askrow.is-out { display: none; }
   .ndmi-sign { display: block; margin-top: 40px; }
   .ndmi-page { padding: 0; }
+  .ui textarea { resize: none; }
+  .ndmi-askrow, .ndmi-trow { break-inside: avoid; }
   .ndmi-two { grid-template-columns: 1.4fr 1fr; gap: 24px; }
   .anvil-role-ndmi-lines .ndmi-trow { min-height: 78px; border-bottom: 1px solid #999; padding-top: 8px; }
   .ui textarea { border-bottom: 1px solid #999 !important; } .ui textarea::placeholder { color: transparent; }
