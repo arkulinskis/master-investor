@@ -206,7 +206,11 @@ def copy(text, done="Link copied"):
     clip = getattr(window.navigator, "clipboard", None)
     if clip is None:
         return _no()
-    getattr(clip, "writeText")(text).then(_ok, _no)
+    try:
+        getattr(clip, "writeText")(text)  # Anvil waits for the promise itself; a refusal raises here
+    except Exception:
+        return _no()
+    _ok()
 
 
 def print_page():
