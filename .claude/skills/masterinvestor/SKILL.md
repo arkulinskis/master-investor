@@ -7,7 +7,7 @@ description: Context, workflow and recipes for Master Investor (folder master-in
 
 **What it is:** a free learning app for investing, from first-time savers to working traders. Core loop: read a short
 lesson -> answer its cards in your head -> Reveal -> Got it / Not yet -> cards come back on a spaced-repetition schedule.
-Areas: Learn (11 tracks, 67 lessons, 603 cards, 100 worked examples), Practice (decks + placement check + Hype check), Calculators (8, incl.
+Areas: Learn (11 tracks, 67 lessons, 603 cards, 100 worked examples), Practice (decks + placement check + Hype check), the Lab (simulator, backtests, fund page, weekly chart, myths, Canada, plan, adviser list, club; README lists them), Calculators (9, incl.
 the crash rehearsal), public lesson pages (/lessons), Library (data
 sources, GitHub repos, books), Glossary, Today (member dashboard). Everything but progress-saving works for guests.
 
@@ -124,6 +124,17 @@ tools/                     check.py, assets.py, build_icons.py, make_icons.py, u
   `design-ok: <rule>` comment on the line.
 
 ## This app's pieces
+
+- **The Lab (New Dawn, 2026-12-26).** Rules: commit first, then see, and the answer stays on the server until the pick
+  (`Reveal.commit`, `Backtests.commit_backtest`, `Sim.sim_state` tells only what is known so far). Every figure in the text is
+  computed from `market_data.py` when the module loads, or has a source link. The simulator's server keeps no session: the
+  page sends the moves. Answers live in the browser (`mi.picks`, `mi.backtests`, `mi.plan`, `mi.advisor`, `mi.sim`).
+  Never write that anybody reviewed the wording: Admin, Wording records a real review.
+  Yearly: in January refresh `market_data.py` + `client_code/history_data.py` (Damodaran); in November `quiz_canada.py`
+  (open every CRA page in PAGES, then change CHECKED) and the limits in the lesson `accounts-and-wrappers`.
+- **Anvil wraps every component in `<anvil-dropzone>`** (display: contents): CSS child selectors (`>`) don't reach a
+  component from its container; use descendant selectors on the role.
+- **Lifetime**: `lifetime.gate("Name", was_free=True)` on the page and `Lifetime.unlocked(user, was_free=True)` on the server.
 
 - **Curriculum = data.** `server_code/tr_<track>.py` (one `TRACK` dict each; schema in `tools/content_check.py`'s
   docstring, style in `tools/CONTENT_BRIEF.md`). `Curriculum.TRACK_MODULES` sets the order and each track's icon.

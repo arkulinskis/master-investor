@@ -58,7 +58,7 @@ class Sim(SimTemplate):
         self._draw_plan()
         ex = d["example"]
         self.example_title.text = "An example: a made-up player ends %s behind their own plan" % calc.money(-ex["diff"], 0)
-        self.example_walk.show_run(ex, "Their decisions", "Example player, Decade A, a plan of 80% stocks.")
+        self.example_walk.show_run(ex, "Player", "Example player, Decade A, a plan of 80% stocks.")
         self.runs_box.visible = bool(d["runs"])
         self.runs_panel.items = d["runs"]
         now = simstore.current()
@@ -123,7 +123,7 @@ class Sim(SimTemplate):
         self.year_title.text = "%s, January of year %d of %d" % (s["label"], n + 1, s["years"])
         if n:
             last = s["rows"][-1]
-            self.last_line.text = "Last year stocks returned %s and bonds %s. You have %s. Doing nothing would have %s." % (
+            self.last_line.text = "Last year stocks returned %s and bonds %s. You have %s. Doing nothing would have left you %s." % (
                 ("+" if last["stocks"] > 0 else "") + calc.pct(last["stocks"]), ("+" if last["bonds"] > 0 else "") + calc.pct(last["bonds"]),
                 calc.money(last["me"], 0), calc.money(last["plan"], 0))
         else:

@@ -31,7 +31,25 @@ templates, a layout, custom components, RepeatingPanels). Look: white like a spr
   by level, by track, by lesson, saved lessons, a **12-card placement check** that recommends where to start, and the
   **Hype check** deck (lesson `spotting-hype`: 9 made-up social posts, the reveal names the red flags).
   "Not yet" cards come back once at the end; the end screen lists the misses with answers.
-- **Calculators** (`#tools/<calc>`): compound growth with a yearly fee box (lost to fees, value with no fees, dashed
+- **The Lab** (`#lab`), decide first, then see; no account needed:
+  - **Ten years, one decision a year** (`#sim`, server_code/Sim.py): live through a real, unnamed US decade. Each January:
+    the news, how you feel, one of four moves. At the end the decade's name, what every click cost against doing nothing
+    (the lines add up to the whole gap), feelings against the market, buying power, sources and the method. Six decades,
+    two free. Members' runs are kept (`sim_runs`); a guest's run waits in the browser and is saved at sign-up.
+  - **Ledger walk** (theme/assets/mi-nd.js, Components/LedgerWalk): the run in 3D, one ledger sheet = a fixed amount, two
+    rows of stacks (yours, did nothing), the gap in highlighter yellow; exact numbers and year buttons under it. On the
+    landing page (example player), in the simulator and on Today (last run).
+  - **Spot the bad backtest** (`#backtests`, Backtests.py): eight tests, seven with a flaw that is really in the code shown;
+    the honest version runs on the same data. Four free.
+  - **Read a fund page** (`#fund-page`), **One chart a week** (`#chart`, 20 charts, changes every Monday), **Beliefs, tested**
+    (`#myths`, 12 claims, also public at `/myths/<id>`), **TFSA, RRSP, FHSA** (`#canada`, CRA pages checked 2026-12-26):
+    all through Reveal.py, which sends an answer only after a pick.
+  - **My investing plan** (`#plan`) and **Questions for an adviser** (`#advisor`): printable, kept in the browser only.
+  - **Course for an investment club** (`#club`): six weekly hours with Ticker Desk exercises, leader notes, handouts.
+- **Education-only wording** in one place (Components/EduNote). Who reviewed it shows only after an admin records a real
+  review (Admin, Wording).
+- **Calculators** (`#tools/<calc>`, nine; "Copy a link" puts the numbers in the address): the **Fee microscope** (two fees,
+  a guess first, the final amount as 100 squares), compound growth with a yearly fee box (lost to fees, value with no fees, dashed
   no-fee line), DCF with a year-by-year table and a sensitivity grid,
   bond price + duration (price/yield curve), option payoff at expiry (chart), Sharpe / Sortino / drawdown from a
   return list (equity curve), position size from a stop, Kelly fraction (growth curve), and the **crash rehearsal**
@@ -44,15 +62,18 @@ templates, a layout, custom components, RepeatingPanels). Look: white like a spr
 - **Glossary** (`#glossary`): every key term (A to Z, no duplicates), each linked to its lesson.
 
 **Members (free account)**
-- **Today** (`#home`): cards ready (due + new from finished lessons), next lesson, this week's chart, streak,
-  progress per track, saved lessons.
+- **Today** (`#home`): cards ready (due + new from finished lessons), next lesson, this week, streak,
+  progress per track, saved lessons, and the last simulator run as a ledger walk. One next step on top.
 - Mark lessons done, save for later; every graded card is scheduled (Leitner boxes: 1, 3, 7, 16, 35 days; box 5 =
   mastered; Not yet = back in 10 minutes). Reset my progress on the Profile page.
 
 **Admin**: overview (people, lessons finished, cards reviewed, most finished lessons), users, older feedback, demo
 learners (3 fictional learners with progress, removable).
 
-**Landing**: the hero is a small spreadsheet DCF (Harbour Mills) whose answer cell stays hidden until the visitor
+**Lifetime access** ($29 once, server_code/lifetime_config.py): off until the App Secret `stripe_secret_key` is set, and accounts
+from before that day keep everything. Unlocks four decades, four backtest cases and the club pack for weeks 3 to 6.
+
+**Landing**: the hero is the ledger walk of an example player; below it a small spreadsheet DCF (Harbour Mills) whose answer cell stays hidden until the visitor
 presses Reveal (49.95 a share, matching the DCF calculator's defaults); the Watch section (pitch video, loads from
 YouTube only on play); the tracks as a ledger; three live cards; FAQ.
 
@@ -98,11 +119,12 @@ git push origin master                   # deploy
 ```
 client_code/    startup.py, router.py, state.py, auth.py, legal.py, calc.py (calculator helpers)
                 Layouts/Shell; Pages/ Landing Auth Home Learn Track Lesson Practice Tools Library Glossary Profile Admin
-                Components/ LineChart (wraps mi-chart.js) SheetHero (landing); Calcs/ 7 calculator Forms
+                Components/ LineChart (wraps mi-chart.js) LedgerWalk (mi-nd.js) CommitQ EduNote SheetHero; Calcs/ 9 calculator Forms
                 Items/ TrackCard LessonRow RevealCard TermRow LinkRow LibItem TrackProgress DayBar LedgerRow SheetRow ...
-server_code/    Curriculum.py (tracks/lessons/glossary/library/search), Study.py (progress, reviews, decks, Today),
+server_code/    market_data.py (yearly returns 1928 to 2025), Sim + sim_data, Backtests, Reveal + quiz_*.py, Extras + club_data,
+                Curriculum.py (tracks/lessons/glossary/library/search), Study.py (progress, reviews, decks, Today),
                 tr_*.py (the curriculum, one file per track), lib_data.py (library), Accounts, Admin, DemoData,
                 Feedback, SchemaCheck, KeepAlive, legal_server, common
-theme/assets/   app.css (tokens + skin), mi-chart.js (SVG charts), icons.css (generated), app-kit.js, theme.css (spinner)
+theme/assets/   app.css (tokens + skin), ndmi.css (Lab, hero, Today), mi-nd.js (3D), mi-chart.js (SVG charts), icons.css (generated), app-kit.js, theme.css (spinner)
 tools/          content_check.py + CONTENT_BRIEF.md, check.py, assets.py, ui_test.py + ui/, testing/
 ```

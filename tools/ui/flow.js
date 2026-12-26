@@ -38,8 +38,8 @@
 
   try {
     // ---- landing (visitors): the spreadsheet hero hides its answer until Reveal
-    await page('#landing', () => $('.lp-hero') && shown('.lg-row').length > 5, 'landing');
-    ok($('.lp-hero a[href="#auth/signup"]'), 'landing: hero with a sign-up link');
+    await page('#landing', () => $('.ndmi-hero') && shown('.lg-row').length > 5, 'landing');
+    ok($('.ndmi-hero a[href="#auth/signup"]'), 'landing: hero with a sign-up link');
     ok(!shown('.anvil-role-sx-value').length, 'landing: the answer cell starts hidden');
     await click('.anvil-role-sx-reveal button');
     await until(() => shown('.anvil-role-sx-value').length, 'hero revealed');
@@ -101,6 +101,19 @@
     type($('.lb-search input'), 'backtest');
     await until(() => shown('.li-item').length >= 1 && shown('.li-item').length < 15, 'library search');
     ok(true, 'library: search narrows the list');
+
+    // ---- the Lab: commit first, then see
+    await page('#fund-page/objective', () => shown('.ndmi-opt button').length === 3, 'fund page');
+    ok(!vis($('.ndmi-found')) && !/tracking differences/.test(document.body.innerHTML), 'fund page: the answer is not in the page before the pick');
+    shown('.ndmi-opt button')[1].click();
+    await until(() => vis($('.ndmi-found')), 'the finding');
+    ok(/^Right/.test(txt($('.anvil-role-ndmi-verdict'))), 'fund page: the finding shows after the pick');
+    await page('#sim/a/80/sppccppppc/eowwwoooow', () => vis($('.anvil-role-ndmi-bill')), 'a finished run');
+    ok(/6,865/.test(txt($('.anvil-role-ndmi-bill'))), 'simulator: the example run costs 6,865');
+    await page('#tools/fees/10000~0~7~30~0~1', () => vis($('.ndmi-guess')), 'fee microscope');
+    await click('.ndmi-guess button', 'Show me');
+    await until(() => shown('.ndmi-hundred i').length === 200, 'two times a hundred squares');
+    ok(/26\.0%/.test(txt($('.anvil-role-cr-told-text'))), 'fee microscope: 1% over 30 years takes 26.0% (1 - 0.99^30), numbers read from the address');
 
     // ---- calculators
     await page('#tools/dcf', () => shown('.sh-row').length > 5, 'dcf calculator');
@@ -169,11 +182,11 @@
     ok(true, 'lesson: a member grade is saved to the review schedule');
 
     // ---- today: due cards, tracks, saved
-    await page('#home', () => vis($('.anvil-role-hm-big')) && shown('.tp-row').length === 11, 'home');
-    ok(parseInt(txt($('.anvil-role-hm-big')), 10) > 0, 'today: cards from the finished lesson are waiting');
-    ok(shown('.hm-saved .lr-row').some((r) => /Compounding/.test(txt(r))), 'today: the saved lesson is listed');
-    ok(/1 day streak/.test(txt($('.anvil-role-hm-streak'))), 'today: a 1 day streak');
-    await click('.hm-due .anvil-role-btn button');
+    await page('#home', () => vis($('.anvil-role-ndmi-now-t')) && shown('.tp-row').length === 11, 'home');
+    ok(parseInt(txt($('.anvil-role-ndmi-now-t')), 10) > 0, 'today: cards from the finished lesson are waiting');
+    ok(shown('.page-home .lr-row').some((r) => /Compounding/.test(txt(r))), 'today: the saved lesson is listed');
+    ok(/1 day in a row/.test(txt($('.anvil-role-hm-streak'))), 'today: a 1 day streak');
+    await click('.ndmi-now button');
     await until(() => /practice\/due/.test(location.hash) && vis($('.anvil-role-pr-question')), 'due session');
     await click('.pr-actions .anvil-role-btn button', 'Reveal answer');
     await click('.pr-grade .anvil-role-btn-primary button');

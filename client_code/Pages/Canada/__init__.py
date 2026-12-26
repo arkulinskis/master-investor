@@ -15,7 +15,7 @@ class Canada(CanadaTemplate):
         d = anvil.server.call("get_questions", "canada")
         y, m, day = d["checked"].split("-")
         self.checked.text = "Checked against the Canada Revenue Agency's pages on %d %s %s. Each row links to the page it comes from." % (int(day), state.MONTHS_LONG[int(m) - 1], y)
-        self.table_panel.items = [{"cells": [r["what"], r["tfsa"], r["rrsp"], r["fhsa"]], "links": r["pages"]} for r in d["rows"]]
+        self.table_panel.items = [{"cells": [r["what"], r["tfsa"], r["rrsp"], r["fhsa"]], "links": [dict(p, label=p["label"].replace("CRA: ", "")) for p in r["pages"]]} for r in d["rows"]]
         self.pages_panel.items = d["pages"]
         self._items = d["items"]
         ids = [x["id"] for x in self._items]

@@ -49,6 +49,14 @@
     type($('.anvil-role-ad-search-box'), 'nobody-matches-this'); $('.anvil-role-ic-search button').click();
     await until(() => $$('.ad-user-row').length === 0, 'search narrows');
     ok(/0 people/.test(document.body.textContent), 'users: search');
+    await page('#admin/wording', () => $('.ndmi-flat'));
+    const wr = () => $('.ndmi-flat').textContent, wb = (t) => $$('.ndmi-flat button').find((b) => b.textContent.trim() === t);
+    ok(/no review is recorded/.test(wr()), 'wording: nothing recorded, nothing shown');
+    type($$('.ndmi-flat input')[0], 'Local Test Name'); wb('Save').click(); await sleep(1500);
+    ok(/no review is recorded/.test(wr()), 'wording: a name without a date is refused');
+    type($$('.ndmi-flat input')[2], '2026-12-01'); wb('Save').click(); await until(() => /Shown on the practice/.test(wr()), 'review saved');
+    wb('Clear').click(); await until(() => /no review is recorded/.test(wr()), 'review cleared');
+    ok(true, 'wording: save and clear');
     await page('#admin/demo', () => $('.ad-demo'));
     ok(/Status:/.test($('.ad-demo').textContent), 'demo: status line');
     log.push('PASSED');

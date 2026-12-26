@@ -34,7 +34,7 @@
     still(el, S);
 
     function build(ctx) {
-      var T = ctx.THREE, scene = ctx.scene, N = S.years + 1, STEP = 1.02, CAP = 1400, MAXH = 3.5;
+      var T = ctx.THREE, scene = ctx.scene, N = S.years + 1, STEP = 1.02, CAP = 1400, MAXH = 4;
       ctx.renderer.shadowMap.enabled = true; ctx.renderer.shadowMap.type = T.PCFSoftShadowMap;
       var hemi = new T.HemisphereLight(0xffffff, 0xb8c8bd, 1.5); scene.add(hemi);
       var sun = new T.DirectionalLight(0xffffff, 1.9); sun.position.set(-5, 9, 6); sun.castShadow = true;
@@ -56,7 +56,7 @@
       var legG = new T.CylinderGeometry(.034, .034, .28, 10); legG.translate(0, -.14, 0);
       var L1 = part(legG, mats.ink, 0, .28, .05), L2 = part(legG, mats.ink, 0, .28, -.05);
       var book = part(new T.BoxGeometry(.05, .19, .15), mats.head, .11, .42, .02);
-      scene.add(man);
+      man.scale.setScalar(1.35); scene.add(man);
 
       function colours() {
         var brand = ctx.color('--c-brand', '#0b7a3e'), bg = ctx.color('--c-bg', '#fff'), dark = bg.r + bg.g + bg.b < 1.2;
@@ -69,11 +69,11 @@
       var m4 = new T.Matrix4(), q = new T.Quaternion(), P = new T.Vector3(), C = new T.Vector3();
       var X = function (i) { return (i - (N - 1) / 2) * STEP; }, unit = 1, sheet = 1000;
       function measure() { sheet = sheetOf(topOf(S)); unit = MAXH / (topOf(S) / sheet); }
-      function pile(mesh, k, i, z, from, to, w, year) {  /* sheets between two values (in money) */
+      function pile(mesh, k, i, z, from, to, depth, year) {  /* sheets between two values (in money) */
         var a = from / sheet, b = to / sheet, y = a;
         while (y < b - 1e-6 && k < CAP) {
           var next = Math.min(b, Math.floor(y + 1e-6) + 1), h = (next - y) * unit, air = Math.min(.018, h * .25);
-          P.set(X(i), y * unit + h / 2, z); C.set(w, Math.max(.004, h - air), .86);
+          P.set(X(i), y * unit + h / 2, z); C.set(.84, Math.max(.004, h - air), depth);
           mesh.setMatrixAt(k, m4.compose(P, q, C)); mesh.userData.y = mesh.userData.y || []; mesh.userData.y[k] = year; k++; y = next;
         }
         return k;
@@ -82,8 +82,8 @@
         var a = 0, b = 0, g = 0;
         for (var i = 0; i < S.me.length; i++) {
           var f = grow[i] === undefined ? 1 : grow[i], e = 1 - Math.pow(1 - f, 3), me = S.me[i] * e, st = S.still[i] * e;
-          a = pile(A, a, i, .56, 0, me, .84, i); b = pile(B, b, i, -.56, 0, st, .84, i);
-          if (f >= 1 && Math.abs(me - st) >= sheet * .03) g = pile(G, g, i, me < st ? .56 : -.56, Math.min(me, st), Math.max(me, st), .84, i);
+          a = pile(A, a, i, .56, 0, me, .86, i); b = pile(B, b, i, -.56, 0, st, .86, i);
+          if (f >= 1 && Math.abs(me - st) >= sheet * .03) g = pile(G, g, i, me < st ? .33 : -.56, Math.min(me, st), Math.max(me, st), me < st ? .4 : .86, i);  /* on the learner's stack the gap stands behind the walker */
         }
         for (var j = 0; j < N; j++) for (var z = 0; z < 2; z++) {
           P.set(X(j), -.045, z ? .56 : -.56); C.set(.92, .05, .96); base.setMatrixAt(j * 2 + z, m4.compose(P, q, C)); base.userData.y = base.userData.y || []; base.userData.y[j * 2 + z] = j;
@@ -99,7 +99,7 @@
         else { pos = at; stepT = 0; }
         var i = Math.floor(pos), f = pos - i, t = Math.max(0, Math.min(1, (f - .32) / .36)); t = t * t * (3 - 2 * t);
         var y0 = hAt(i), y1 = hAt(Math.min(N - 1, i + 1)), y = y0 + (y1 - y0) * t + (f > .32 && f < .68 ? Math.sin((f - .32) / .36 * Math.PI) * .22 : 0);
-        man.position.set(X(pos), y, .56); man.rotation.y = dir > 0 ? 0 : Math.PI;
+        man.position.set(X(pos), y, .77); man.rotation.y = dir > 0 ? 0 : Math.PI;
         var a = Math.sin(stepT) * .6; L1.rotation.z = a; L2.rotation.z = -a; body.rotation.z = moving ? -.08 : 0; book.rotation.z = body.rotation.z;
         return moving;
       }
@@ -124,8 +124,8 @@
           }
         },
         resize: function (w, h) {
-          var a = w / h, d = Math.max(1, 1.75 / a), look = new T.Vector3(0, 1.25, 0);
-          ctx.camera.position.set(-3.4 * d, 1.2 + 4.1 * d, 9.6 * d); ctx.camera.lookAt(look);
+          var a = w / h, d = Math.max(1, 2.3 / a), look = new T.Vector3(.1, 1.45, 0);
+          ctx.camera.position.set(-2.4 * d, 1.2 + 3.7 * d, 9.6 * d); ctx.camera.lookAt(look);
         },
         pick: function (obj, hit) {
           var y = obj.userData.y && obj.userData.y[hit.instanceId];

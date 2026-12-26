@@ -28,7 +28,7 @@ class Landing(LandingTemplate):
         self.ledger_panel.items = d["tracks"]
         self.lab_panel.items = lab_data.ROWS
         ex = d["walk"]
-        self.walk.show_run(ex, "Their decisions", "An example: a made-up player in a real US decade, dividends in, before fees and taxes.")
+        self.walk.show_run(ex, "Player", "An example: a made-up player in a real US decade, dividends in, before fees and taxes.")
         if lifetime.gate_on():
             self.price_line.text = "Four more decades, four more cases and the club leader pack come with lifetime access: $%g, once, no subscription." % lifetime.status()["price"]
             self.price_line.visible = True

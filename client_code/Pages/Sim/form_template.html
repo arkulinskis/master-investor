@@ -83,7 +83,7 @@
           <section>
             <anvil-component type="Label" name="bill_title" prop:text="The bill, click by click" prop:role='["ndmi-h"]'></anvil-component>
             <anvil-component type="Label" name="no_clicks" prop:text="You kept the plan all ten years, so there is nothing to bill."></anvil-component>
-            <div class="mi-sheet cx-sheet" anvil:name="bill_box">
+            <div class="mi-sheet cx-sheet ndmi-billbox" anvil:name="bill_box">
               <anvil-component type="RepeatingPanel" name="bill_panel" prop:item_template="Master_Investor.Items.SheetRow" prop:role='["sheet-rows"]'></anvil-component>
             </div>
             <p class="small muted">Each line compares your path with the same path where that year, and every later year, follows the plan. The lines add up to the whole difference.</p>

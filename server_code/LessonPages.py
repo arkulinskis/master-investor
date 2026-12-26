@@ -84,6 +84,7 @@ def _inline(s):
 
     t = re.sub(r"`([^`]+)`", keep, _esc(s))
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"\[([^\]]+)\]\((#[\w/\-]+)\)", r'<a href="/\2">\1</a>', t)  # links to pages of the app
     t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
     return re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], t)
 

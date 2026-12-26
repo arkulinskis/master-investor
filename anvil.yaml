@@ -507,11 +507,11 @@ native_deps:
     <!-- Prepsto feedback panel: every "Submit feedback" link and button opens it (it is the only feedback channel). No floating button, no cookies, nothing loads until it is opened. Codes: APP_MAKER/prepsto-links.json -->
     <script src="https://prepsto.com/_/theme/widget.js" data-prepsto="cumg2kz" data-button="false" data-label="Submit feedback" async></script>
     <link rel="stylesheet" href="_/theme/icons.css?v=b389cdb57a">
-    <link rel="stylesheet" href="_/theme/app.css?v=b88c1186e5">
-    <link rel="stylesheet" href="_/theme/ndmi.css?v=bacf261201">
+    <link rel="stylesheet" href="_/theme/app.css?v=95deb3b43e">
+    <link rel="stylesheet" href="_/theme/ndmi.css?v=24c5c3baa2">
     <script src="_/theme/app-kit.js?v=8e1e91a7ee"></script>
     <script src="_/theme/mi-chart.js?v=f34d7ea914"></script>
-    <script defer src="_/theme/mi-nd.js?v=6710ccd939"></script>
+    <script defer src="_/theme/mi-nd.js?v=8d801dda94"></script>
 package_name: Master_Investor
 runtime_options:
   client_version: '3'

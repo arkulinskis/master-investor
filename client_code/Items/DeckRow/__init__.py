@@ -13,6 +13,7 @@ class DeckRow(DeckRowTemplate):
         state.set_attr(self, "href", it["url"])
         self.num.text, self.num.visible = str(it.get("num") or ""), bool(it.get("num"))
         self.side.text, self.side.visible = it.get("side") or "", bool(it.get("side"))
+        self.classes["no-num"] = not it.get("num")
         self.classes["on"] = bool(it.get("on"))
         if it.get("on"):
             state.set_attr(self, "aria-current", "true")

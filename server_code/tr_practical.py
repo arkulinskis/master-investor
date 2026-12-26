@@ -143,8 +143,9 @@ Deferred wins if your rate later is lower; tax-free wins if it is higher.
 
 - **US (2026)**: 401(k) employee limit 24,500 dollars (plus 8,000 catch-up from age 50, or 11,250 at ages 60 to 63);
   IRA limit 7,500 dollars (plus 1,100 catch-up from 50). Roth IRA eligibility phases out at higher incomes.
-- **Canada (2026)**: TFSA 7,000 dollars of new room, with unused room carried forward; RRSP 18% of last year's earned
-  income up to 33,810 dollars.
+- **Canada (checked December 2026)**: TFSA 7,000 dollars of new room for 2026 and 7,500 for 2027, with unused room
+  carried forward; RRSP 18% of last year's earned income up to 33,810 dollars for 2026 and 35,390 for 2027; FHSA, for a
+  first home, 8,000 dollars a year and 40,000 in a lifetime. [The three Canadian accounts side by side](#canada).
 - **UK (2026/27 tax year, 6 April 2026 to 5 April 2027)**: 20,000 pounds across your ISAs. Changes to how much may
   go into cash ISAs from April 2027 have been announced and debated, so check GOV.UK for the current position.
 
@@ -570,6 +571,15 @@ Finance, 2000). The average household turned over 75% of its portfolio a year an
 active traders earned 11.4%, while the market returned 17.9%. They pointed to **overconfidence**. The data are old
 and come from one broker, and later researchers debate how large the harm is, but the costs of frequent trading are
 well established.
+
+### The behaviour gap, and why the number is disputed
+
+The **behaviour gap** is the difference between what a fund earned and what the money in it earned, because people add
+and withdraw at the wrong moments. Morningstar's "Mind the Gap" reports put it at about 1.2% a year for US funds.
+Fulkerson, Jordan and Riley, university researchers, argue that most of that comes from how the gap is calculated and
+that poor timing itself costs about 0.10% a year. So the size is open. What is not open is the arithmetic for one
+person: selling after a fall and coming back later can cost a great deal. [Ten years, one decision a year](#sim) shows
+the bill for your own clicks.
 
 ### Building a process around it
 

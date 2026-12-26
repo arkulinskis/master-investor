@@ -25,7 +25,7 @@ class Home(HomeTemplate):
         run = d["sim"]
         if run.get("example"):
             self.walk_title.text = "Ten years of somebody else's decisions"
-            self.walk.show_run(run, "Their decisions", "An example player. Your own run shows here once you have played one.")
+            self.walk.show_run(run, "Player", "An example player. Your own run shows here once you have played one.")
             self.walk_link_label.text = "Play your own ten years"
         else:
             self.walk_title.text = "Your last ten years: %s%s" % ("+" if run["diff"] > 0 else "", calc.money(run["diff"], 0))
