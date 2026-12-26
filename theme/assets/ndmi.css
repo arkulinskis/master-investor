@@ -235,3 +235,8 @@
 }
 .anvil-role-ndmi-print-h { font: 600 1.3rem/1.3 var(--font-display) !important; margin-bottom: 10px; }
 .anvil-role-ndmi-lines .ndmi-trow { padding: 10px 0; border-bottom: 1px solid var(--c-line); }
+.ndmi-page textarea { field-sizing: content; }  /* long answers grow the box, so they print whole */
+.ndmi-week .ndmi-limits { margin: 26px 0 18px; }
+.ndmi-locked .anvil-role-btn-primary { margin-top: 12px; }
+.lifetime-offer .ui-stack .anvil-label-text { display: inline-block; padding: 3px 0; }
+.ndmi-billbox .sh-row > :nth-child(2) .anvil-label-text { text-align: left !important; }

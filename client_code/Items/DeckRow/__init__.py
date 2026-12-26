@@ -1,4 +1,6 @@
 from anvil import *
+import anvil.js
+from anvil.js import window
 
 from ._anvil_designer import DeckRowTemplate
 from ... import state
@@ -17,6 +19,11 @@ class DeckRow(DeckRowTemplate):
         self.classes["on"] = bool(it.get("on"))
         if it.get("on"):
             state.set_attr(self, "aria-current", "true")
+            self.add_event_handler("show", self._into_view)
         if it.get("tab"):
             state.set_attr(self, "target", "_blank")
             state.set_attr(self, "rel", "noopener")
+
+    def _into_view(self, **event_args):
+        if getattr(window, "MIStrip", None):
+            window.MIStrip(anvil.js.get_dom_node(self).querySelector("a, .ndmi-row") or anvil.js.get_dom_node(self))

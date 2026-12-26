@@ -163,3 +163,13 @@
 /* Paper is white: print in the light colours whatever the screen shows, then go back. */
 window.addEventListener('beforeprint', function () { if (window.UI) UI.applyTheme('light'); });
 window.addEventListener('afterprint', function () { if (window.UI) UI.applyTheme(UI.theme()); });
+
+/* On a phone the list of cases is a sideways strip: bring the current one into view without moving the page. */
+window.MIStrip = function (el) {
+  for (var p = el && el.parentElement; p && p !== document.body; p = p.parentElement) {
+    if (p.scrollWidth > p.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(p).overflowX)) {
+      p.scrollLeft += el.getBoundingClientRect().left - p.getBoundingClientRect().left - 8;
+      return;
+    }
+  }
+};
