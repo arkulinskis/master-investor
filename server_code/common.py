@@ -73,9 +73,10 @@ def require_admin():
 
 
 def name_of(user):
+    """The typed name, or a neutral word: never a piece of the email address."""
     if user is None:
         return "Someone"
-    return user["display_name"] or (user["email"] or "Someone").split("@")[0].capitalize()
+    return user["display_name"] or "Member"
 
 
 def row_by_id(table, row_id):

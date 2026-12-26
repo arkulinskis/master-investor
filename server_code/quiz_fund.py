@@ -1,0 +1,78 @@
+"""Read a fund page: a complete, invented fact sheet (Northlight World Shares Fund) and one question per line.
+The fund, its company and all its numbers are made up; the lines are the ones real fact sheets carry.
+SHEET rows: (id, section, label, value). An item's id is the row it explains."""
+
+SHEET = {
+    "name": "Northlight World Shares Fund",
+    "sub": "Class A (Acc), US dollars. Fact sheet as of 31 October 2026.",
+    "invented": "Northlight does not exist. Every number here is made up for practice.",
+    "rows": [
+        ("objective", "What it does", "Objective", "Aims to track the World Developed 1500 Index (net dividends) before fees"),
+        ("method", "What it does", "Method", "Holds 1,180 of the 1,500 shares (sampling)"),
+        ("class", "What it does", "Share class", "Acc (accumulating)"),
+        ("ongoing", "What it costs", "Ongoing charge", "0.22% a year"),
+        ("trading", "What it costs", "Transaction costs", "0.06% a year"),
+        ("risk", "How it behaves", "Risk level", "5 out of 7"),
+        ("perf", "How it behaves", "Five years, per year", "Fund 9.1%   Index 9.4%"),
+        ("since", "How it behaves", "Since launch (March 2009), per year", "Fund 12.6%"),
+        ("top", "What is inside", "Ten largest holdings", "26.4% of the fund"),
+        ("country", "What is inside", "United States", "70.8%"),
+        ("currency", "What is inside", "Currency hedging", "None"),
+        ("size", "Practical", "Fund size", "3.1 billion US dollars, launched March 2009"),
+    ],
+}
+
+_SRC = {"label": "Invented fact sheet. The arithmetic is on the page.", "url": ""}
+
+ITEMS = [
+    {"id": "objective", "q": "\"Aims to track the index before fees.\" If the index returns 8% next year, what is the realistic aim of this fund?",
+     "options": ["8.0% or more", "A little under 8%", "Whatever the manager's skill adds"], "right": 1,
+     "answer": "A little under 8%: the index minus the costs, plus or minus small tracking differences.",
+     "why": "This one line tells you whether you are paying for a rule or for somebody's judgement. Here it is a rule. An active fund would say something like \"aims to outperform\"."},
+    {"id": "method", "q": "The index has 1,500 shares and the fund holds 1,180. Is something wrong?",
+     "options": ["Yes, it leaves out a fifth of the market", "No, it skips tiny positions to save trading costs", "Yes, the rest must be cash"], "right": 1,
+     "answer": "No. Sampling leaves out the smallest companies, which together weigh very little.",
+     "why": "The test of sampling is not the count, it is how closely the fund follows its index. Look for the tracking difference: fund return minus index return."},
+    {"id": "class", "q": "\"Acc.\" What happens to the dividends of the companies inside?",
+     "options": ["They are paid to you in cash", "The manager keeps them", "They are put back into the fund"], "right": 2,
+     "answer": "They are put back, so the price of one unit grows instead of paying you. \"Dist\" or \"Inc\" classes pay them out.",
+     "why": "Two classes of one fund hold the same shares. In many countries the tax is due either way, so accumulating does not mean untaxed."},
+    {"id": "ongoing", "q": "Ongoing charge 0.22%, transaction costs 0.06%. What does one year cost on 10,000?",
+     "options": ["About 28", "About 2.80", "About 280"], "right": 0,
+     "answer": "About 28: 10,000 x (0.22% + 0.06%) = 22 + 6.",
+     "why": "You never get a bill. The cost is taken from the fund a little every day, and it is already inside the performance figures. In Canada the matching numbers are called MER and TER; in the US look for the expense ratio."},
+    {"id": "trading", "q": "Which cost is not in either of those two lines?",
+     "options": ["The fund's audit and custody", "What your bank or broker charges you", "The manager's fee"], "right": 1,
+     "answer": "What your own bank, broker or adviser charges: account fees, buying and selling fees, currency conversion, advice.",
+     "why": "The sheet covers costs inside the fund. Add the costs around it before you compare anything."},
+    {"id": "risk", "q": "Risk 5 out of 7, and it calls itself broadly spread. What does the 5 measure?",
+     "options": ["The chance of losing everything", "How much the value has swung in the past", "How risky the manager is"], "right": 1,
+     "answer": "How much the value has swung, usually over the past five years.",
+     "why": "A broad share fund can easily lose a third or half in a crisis and still be a 4 or 5. A low number after calm years can rise without the fund changing at all. Scales differ between countries, so don't compare a 1 to 5 with a 1 to 7."},
+    {"id": "perf", "q": "Fund 9.1%, index 9.4% a year. The costs are 0.28%. Is that a poor result?",
+     "options": ["Yes, it failed its objective", "No, the gap is about what the costs predict", "You can't tell without the manager's name"], "right": 1,
+     "answer": "The gap is 0.3 points, and the costs explain 0.28 of it.",
+     "why": "For an index fund, a small and steady gap is the sign of a job done well. A gap much larger than the costs deserves a question."},
+    {"id": "since", "q": "\"Since launch, March 2009: 12.6% a year.\" What should you notice first?",
+     "options": ["The start date", "The high number", "That it beats the five-year figure"], "right": 0,
+     "answer": "The start date. March 2009 was the low point after the financial crisis, so every share fund launched then looks wonderful.",
+     "why": "Nothing on this line is false. A chosen starting point can flatter any chart, so compare funds over the same dates, and prefer several periods to one."},
+    {"id": "top", "q": "The ten largest holdings are 26.4% of a fund with 1,180 companies. What does that tell you?",
+     "options": ["All companies count equally", "The sheet must be wrong", "A few very large companies move the fund"], "right": 2,
+     "answer": "The fund weighs companies by size. Ten of them carry as much as roughly a quarter of your money.",
+     "why": "The number of companies is not the same as how well a fund is spread. Look at the weights too."},
+    {"id": "country", "q": "A \"world\" fund with 70.8% in one country. Why?",
+     "options": ["The managers prefer that country", "It follows the market value of listed companies", "World means the US plus a few others by law"], "right": 1,
+     "answer": "The index weighs countries by what their listed companies are worth, and US companies are worth the most.",
+     "why": "Whether that is what you want is a question for your plan. The name on the cover does not answer it. Note also \"developed\" in the index name: emerging markets are left out."},
+    {"id": "currency", "q": "No currency hedging. You live in Canada and the fund is priced in US dollars. What moves your result?",
+     "options": ["The shares, and every currency inside against yours", "Only the shares", "The shares, and the US dollar's price only"], "right": 0,
+     "answer": "The shares, and the exchange rates between the companies' currencies and yours.",
+     "why": "The currency the price is written in changes nothing by itself: it is like measuring a table in inches. What the companies own and earn is what counts."},
+    {"id": "size", "q": "3.1 billion dollars, launched in 2009. What is that information good for?",
+     "options": ["It predicts higher returns", "It proves the fund is safe", "It makes a sudden closure less likely"], "right": 2,
+     "answer": "Very small and very young funds are closed or merged more often, which can force a sale at a bad time or a tax bill.",
+     "why": "Size says something about whether the fund will still be there. It says nothing about what it will return."},
+]
+for _x in ITEMS:
+    _x.setdefault("sources", [_SRC])

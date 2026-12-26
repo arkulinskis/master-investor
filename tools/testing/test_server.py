@@ -80,7 +80,7 @@ me = call("get_me")
 assert me["name"] == "Ana" and me["is_admin"] is False
 assert ana["last_seen"] is not None
 as_user(bob)
-assert call("get_me")["name"] == "Bob", "a name comes from the email when none is set"
+assert call("get_me")["name"] == "Member", "a name is never built from the email address"
 bad(call("update_profile", " x "))
 assert ok(call("update_profile", "  Bob   Stone "))["me"]["name"] == "Bob Stone"
 
@@ -251,10 +251,131 @@ assert "email" in r["tables"]["users"] and "lesson" in r["tables"]["lesson_progr
 # A callable that changes data without require_user / a C.require_* check is a security hole. List the public ones here.
 PUBLIC = {"log_client_error", "get_me", "session_ping", "submit_feedback", "legal_state", "legal_accept",
           "get_learn", "get_track", "get_lesson", "search_lessons", "get_glossary", "get_library",
-          "get_deck", "get_practice", "placement_advice"}
+          "get_deck", "get_practice", "placement_advice", "lifetime_status", "lifetime_confirm", "get_sim", "sim_state",
+          "get_questions", "get_chart", "commit", "canada_room", "get_backtests", "get_backtest", "commit_backtest", "get_club", "get_review"}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
     assert need, "%s is callable by anyone: add require_user=True (or list it in PUBLIC in test_server.py)" % name
+
+# ---------------------------------------------------------------------------------- New Dawn: simulator, reveals, backtests, club
+S = M["Sim"]
+MD = M["market_data"].DATA
+as_user(None)
+g = call("get_sim")
+assert [e["id"] for e in g["eras"] if e["free"]] == ["a", "b"] and all(e["name"] == "" for e in g["eras"]), "decades stay unnamed until played"
+r0 = ok(call("sim_state", "a", 80, "", ""))["state"]
+assert r0["news"] and "name" not in r0 and "first" not in r0 and "2000" not in json.dumps(r0), "nothing gives the decade away"
+# year 1 by hand: 80% x -9.03 + 20% x 16.66 = -3.892% -> 9,610.80; then +1,000 and 80% x -11.85 + 20% x 5.57 = -8.366% -> 9,723.09
+r2 = ok(call("sim_state", "a", 80, "pp", "oo"))["state"]
+assert r2["me"] == [10000, 9611, 9723] == r2["still"], r2["me"]
+# half sold in year 1: 40% x -9.03 + 20% x 16.66 + 40% x 6.00 = 2.12% -> 10,212
+assert ok(call("sim_state", "a", 80, "h", "w"))["state"]["me"][1] == 10212
+assert ok(call("sim_state", "a", 80, "c", "w"))["state"]["me"][1] == 10600 and ok(call("sim_state", "a", 80, "s", "e"))["state"]["me"][1] == 9097
+end = ok(call("sim_state", "a", 80, "sppccppppc", "eowwwoooow"))["state"]
+
+
+def by_hand(moves):  # written again on purpose, without Sim's helpers
+    v = 10000.0
+    for k, m in enumerate(moves):
+        st_, bi_, bo_ = MD[2000 + k][:3]
+        v = (v + (1000 if k else 0)) * (1 + {"p": .8 * st_ + .2 * bo_, "c": bi_, "s": st_, "h": .4 * st_ + .2 * bo_ + .4 * bi_}[m] / 100)
+    return v
+
+
+assert abs(end["me"][-1] - by_hand("sppccppppc")) < 1 and abs(end["still"][-1] - by_hand("pppppppppp")) < 1
+assert abs(sum(end["costs"]) + end["diff"]) <= 6 and end["name"].startswith("2000"), "the clicks add up to the whole gap"
+assert end["paid_in"] == 19000
+same = ok(call("sim_state", "b", 60, "pppppppppp", "oooooooooo"))["state"]
+assert same["diff"] == 0 and same["clicks"] == [] and same["fall_me"] == same["fall_still"]
+for a in (("z", 80, "", ""), ("a", 70, "", ""), ("a", 80, "x", "o"), ("a", 80, "p" * 11, "o" * 11), ("a", 80, "pp", "o"), (None, None, None, None)):
+    bad(call("sim_state", *a))
+assert denied("sim_save", "a", 80, "p" * 10, "o" * 10)
+as_user(ana)
+bad(call("sim_save", "a", 80, "ppp", "ooo"))
+one = ok(call("sim_save", "a", 80, "sppccppppc", "eowwwoooow"))["id"]
+assert ok(call("sim_save", "a", 80, "sppccppppc", "eowwwoooow"))["id"] == one, "a reload doesn't save twice"
+gh = call("get_home")
+assert gh["sim"]["diff"] == end["diff"] and gh["chart"]["q"]
+assert call("get_sim")["runs"][0]["name"].startswith("2000")
+as_user(bob)
+bad(call("sim_delete", one))
+assert call("get_home")["sim"] is None
+as_user(ana)
+ok(call("sim_delete", one))
+as_user(None)
+
+for kind, bank in M["Reveal"].BANKS.items():
+    ids = [x["id"] for x in bank]
+    assert len(set(ids)) == len(ids)
+    for x in bank:
+        c = ok(call("commit", kind, x["id"], x["right"]))
+        assert c["correct"] and c["answer"] and c["why"] and c["sources"], x["id"]
+        assert not ok(call("commit", kind, x["id"], (x["right"] + 1) % len(x["options"])))["correct"]
+        bad(call("commit", kind, x["id"], 9))
+        bad(call("commit", kind, x["id"], None))
+        for s_ in (x.get("before"), x.get("after")):
+            assert s_ is None or all(len(p) == 2 for q_ in s_["series"] for p in q_["points"])
+for kind in ("fund", "myth", "canada"):
+    q = ok(call("get_questions", kind))
+    assert not any(k in i for i in q["items"] for k in ("right", "answer", "why", "after")), "no answer before the pick"
+bad(call("get_questions", "chart"))
+bad(call("commit", "nope", "x", 0))
+ch = ok(call("get_chart"))
+assert ch["this_week"] and "answer" not in ch["item"]
+bad(call("get_chart", "no-such-chart"))
+wk = M["Reveal"].week_no
+assert wk(dt.date(2026, 12, 21)) == 0 and wk(dt.date(2026, 12, 27)) == 0 and wk(dt.date(2026, 12, 28)) == 1
+# TFSA room by hand: 18 in 2022, tax year 2027: 6,000 + 6,500 + 7,000 x 3 + 7,500 = 41,000; minus 10,000 put in, plus 2,000 taken out
+room = ok(call("canada_room", 2022, 2027, 10000, 2000))
+assert room["limits"] == 41000 and room["room"] == 33000
+assert ok(call("canada_room", 2005, 2027, 0, 0))["limits"] == 116500, "the total the press quotes for someone eligible since 2009"
+bad(call("canada_room", 2022, 2031, 0, 0))
+bad(call("canada_room", "x", 2027, 0, 0))
+
+for c in call("get_backtests")["cases"]:
+    b = ok(call("get_backtest", c["id"]))
+    assert "good" not in b and "right" not in b and len(b["points"]) > 5
+    v = ok(call("commit_backtest", c["id"], 0))
+    assert v["good"] and v["ask"]
+    if not v["clean"]:
+        assert v["stats"]["per_year"] < b["stats"]["per_year"], (c["id"], b["stats"], v["stats"])
+        assert any(x["new"] for x in v["good"]), c["id"]
+bad(call("get_backtest", "nope"))
+bad(call("commit_backtest", "dates", 99))
+cl = call("get_club")
+assert len(cl["weeks"]) == 6 and all(sum(a["min"] for a in w["agenda"]) == 60 for w in cl["weeks"])
+
+# the sale on: decades, cases and leader notes beyond the free ones are kept back; an account from before the sale keeps them
+L_ = M["Lifetime"]
+keep_, L_.unlocked = L_.unlocked, lambda user=None, s=None, was_free=False: user is not None and was_free
+bad(call("sim_state", "c", 80, "", ""))
+ok(call("sim_state", "a", 80, "", ""))
+bad(call("get_backtest", "tuned"))
+bad(call("commit_backtest", "tuned", 2))
+assert [bool(w["leader"]) for w in call("get_club")["weeks"]] == [True, True, False, False, False, False]
+as_user(ana)
+ok(call("sim_state", "c", 80, "", ""))
+L_.unlocked = keep_
+
+# the wording review: nothing until an admin records one
+as_user(None)
+assert call("get_review") == {"review": None} and denied("admin_review")
+as_user(bob)
+assert denied("admin_review_save", "X Y", "", "2026-01-01")
+as_user(admin)
+bad(call("admin_review_save", "Test Person", "", ""))
+bad(call("admin_review_save", "Test Person", "", "2999-01-01"))
+bad(call("admin_review_save", "Test Person", "", "soon"))
+ok(call("admin_review_save", "Test Person", "test", "2026-01-31"))
+assert call("get_review")["review"]["date"] == "2026-01-31"
+ok(call("admin_review_save", "", "", ""))
+assert call("get_review") == {"review": None}
+E_ = M["Extras"]
+q_ = E_.myth_html("https://x.test", "cash-is-safe")
+assert "40 of 98" not in q_ and "answer?pick=1" in q_ and "40 of 98" in E_.myth_html("https://x.test", "cash-is-safe", True, 1)
+assert E_.myth_html("https://x.test", "nope") is None and "/myths/gold-inflation" in E_.myths_html("https://x.test")
+as_user(None)
+
 
 print("ALL OK (%d server functions)" % len(anvil.server.CALLABLES))

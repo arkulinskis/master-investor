@@ -12,6 +12,7 @@ import anvil.server
 from anvil.tables import app_tables
 import anvil.tables as tables
 
+from . import Reveal, Sim
 from . import common as C
 
 INTERVAL_DAYS = {1: 1, 2: 3, 3: 7, 4: 16, 5: 35}
@@ -282,7 +283,7 @@ def get_home():
              for r in app_tables.lesson_progress.search(tables.order_by("opened_at", ascending=False), user=me, saved=True)
              if r["lesson"] in ix["lessons"]]
     return {"streak": streak(me), "due": len(due), "fresh": len(fresh), "week": week, "tracks": tracks, "saved": saved[:12],
-            "next": next_lesson(me, done),
+            "next": next_lesson(me, done), "sim": Sim.last_run(me), "chart": Reveal.get_chart()["item"],
             "stats": {"lessons_done": len(done), "lessons": len(ix["lessons"]), "cards_seen": len(reviews),
                       "cards": len(ix["cards"]), "mastered": len([r for r in reviews if (r["box"] or 0) >= MASTERED]),
                       "reviews": sum(int(r["reviews"] or 0) for r in reviews)}}
@@ -290,9 +291,9 @@ def get_home():
 
 @anvil.server.callable(require_user=True)
 def reset_progress():
-    """Delete all of this person's study data (lessons, cards, days). Their account stays."""
+    """Delete all of this person's study data (lessons, cards, days, simulator runs). Their account stays."""
     me = C.require_user()
-    for name in ("card_reviews", "lesson_progress", "study_days"):
+    for name in ("card_reviews", "lesson_progress", "study_days", "sim_runs"):
         for r in getattr(app_tables, name).search(user=me):
             r.delete()
     return C.ok()

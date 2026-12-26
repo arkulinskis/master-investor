@@ -467,7 +467,7 @@ A simple written plan beats a clever one you abandon. It answers four questions:
 ### First, the foundations
 
 - **Emergency fund:** keep a cash buffer, often suggested as three to six months of essential spending, in an easy-access account. Without it, a job loss or repair can force you to sell investments at a bad time.
-- **Expensive debt:** paying off a card charging 20% a year is a guaranteed 20% return. Few investments can promise that.
+- **Expensive debt:** paying off a card that charges 20% a year saves that 20% for certain. No investment can promise as much.
 
 ### Goals and time horizon
 
@@ -534,7 +534,7 @@ Your average cost is below the average price because the fixed 300 bought more u
                 ("True or false: dollar-cost averaging has usually beaten investing a lump sum all at once.",
                  "False. In past market data, lump sum has more often come out ahead because markets rise more often than they fall. Regular investing mainly suits money earned over time and reduces regret."),
                 ("Paying off a credit card at 20% interest is like earning what return?",
-                 "A guaranteed 20% a year, since every unit repaid stops costing 20%. Few investments can match that without risk."),
+                 "It saves 20% a year for certain, since every unit repaid stops costing 20%. No investment can promise as much."),
                 ("What does rebalancing do?",
                  "It sells some of what has grown and buys what has lagged, bringing the portfolio back to its target mix and keeping risk where you planned it."),
                 ("Name three common beginner investing mistakes.",
