@@ -16,6 +16,7 @@ FREE = [
     "The whole club plan, with leader notes for weeks 1 and 2",
 ]
 PAID = [
+    "145 recordings: the course read aloud, 10 hours",
     "Four more decades to live through, from 1929 to 1998",
     "Four more backtest cases with their code",
     "The club leader pack: notes and handouts for weeks 3 to 6",
