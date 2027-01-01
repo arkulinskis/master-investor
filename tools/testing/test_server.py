@@ -252,7 +252,7 @@ assert "email" in r["tables"]["users"] and "lesson" in r["tables"]["lesson_progr
 PUBLIC = {"log_client_error", "get_me", "session_ping", "submit_feedback", "legal_state", "legal_accept",
           "get_learn", "get_track", "get_lesson", "search_lessons", "get_glossary", "get_library",
           "get_deck", "get_practice", "placement_advice", "lifetime_status", "lifetime_confirm", "get_sim", "sim_state",
-          "get_questions", "get_chart", "commit", "canada_room", "get_backtests", "get_backtest", "commit_backtest", "get_club", "get_review", "recordings_page", "recordings_all", "recording_link",}
+          "get_questions", "get_chart", "commit", "canada_room", "get_backtests", "get_backtest", "commit_backtest", "get_club", "get_review", "recordings_page", "recordings_all", "recording_link", "principle_for", "principles_all",}
 for name, (f, need) in sorted(anvil.server.CALLABLES.items()):
     if name in PUBLIC:
         continue
